@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * AssetResponseAttributes Class Doc Comment
  *
  * @category Class
  * @description The list of asset attributes and their values.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -511,7 +511,7 @@ class AssetResponseAttributes implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets provider_id
      *
-     * @param string|null $provider_id The third party id of an asset transferred to an external provider, i.e. Mux, YouTube or S3. If the provider is Shotstack, the providerID is the same as the asset id.
+     * @param string|null $provider_id The third party id of an asset transferred to an external provider, such as Vimeo or S3. If the provider is Shotstack, the providerID is the same as the asset id.
      *
      * @return self
      */

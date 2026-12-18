@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * DestinationsAnyOf2 Class Doc Comment
  *
  * @category Class
  * @description Send videos and assets to [Azure Blob Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/). Send files to any container with a custom prefix and filename. Azure credentials are required and added via the [dashboard](https://dashboard.shotstack.io/integrations/azure-blob-storage), not in the request.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -59,7 +59,7 @@ class DestinationsAnyOf2 implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static $openAPITypes = [
         'provider' => 'string',
-        'options' => '\ShotstackClient\Model\DestinationsAnyOf2Options'
+        'options' => '\Shotstack\Client\Model\DestinationsAnyOf2Options'
     ];
 
     /**
@@ -330,7 +330,7 @@ class DestinationsAnyOf2 implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets options
      *
-     * @return \ShotstackClient\Model\DestinationsAnyOf2Options|null
+     * @return \Shotstack\Client\Model\DestinationsAnyOf2Options|null
      */
     public function getOptions()
     {
@@ -340,7 +340,7 @@ class DestinationsAnyOf2 implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets options
      *
-     * @param \ShotstackClient\Model\DestinationsAnyOf2Options|null $options options
+     * @param \Shotstack\Client\Model\DestinationsAnyOf2Options|null $options options
      *
      * @return self
      */

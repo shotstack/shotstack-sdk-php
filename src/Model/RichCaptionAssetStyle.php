@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * RichCaptionAssetStyle Class Doc Comment
  *
  * @category Class
  * @description Text style properties including spacing, line height, and transformations.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -63,7 +63,7 @@ class RichCaptionAssetStyle implements ModelInterface, ArrayAccess, \JsonSeriali
         'text_transform' => 'string',
         'size' => 'float',
         'text_decoration' => 'string',
-        'gradient' => '\ShotstackClient\Model\RichTextGradient'
+        'gradient' => '\Shotstack\Client\Model\RichTextGradient'
     ];
 
     /**
@@ -569,7 +569,7 @@ class RichCaptionAssetStyle implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets gradient
      *
-     * @return \ShotstackClient\Model\RichTextGradient|null
+     * @return \Shotstack\Client\Model\RichTextGradient|null
      */
     public function getGradient()
     {
@@ -579,7 +579,7 @@ class RichCaptionAssetStyle implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets gradient
      *
-     * @param \ShotstackClient\Model\RichTextGradient|null $gradient gradient
+     * @param \Shotstack\Client\Model\RichTextGradient|null $gradient gradient
      *
      * @return self
      */

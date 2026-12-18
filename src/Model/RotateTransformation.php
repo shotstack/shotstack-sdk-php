@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * RotateTransformation Class Doc Comment
  *
  * @category Class
  * @description Rotate a clip by the specified angle in degrees. Rotation origin is set based on the clips &#x60;position&#x60;.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -58,7 +58,7 @@ class RotateTransformation implements ModelInterface, ArrayAccess, \JsonSerializ
       * @var string[]
       */
     protected static $openAPITypes = [
-        'angle' => '\ShotstackClient\Model\RotateTransformationAngle'
+        'angle' => '\Shotstack\Client\Model\RotateTransformationAngle'
     ];
 
     /**
@@ -293,7 +293,7 @@ class RotateTransformation implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets angle
      *
-     * @return \ShotstackClient\Model\RotateTransformationAngle|null
+     * @return \Shotstack\Client\Model\RotateTransformationAngle|null
      */
     public function getAngle()
     {
@@ -303,7 +303,7 @@ class RotateTransformation implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets angle
      *
-     * @param \ShotstackClient\Model\RotateTransformationAngle|null $angle angle
+     * @param \Shotstack\Client\Model\RotateTransformationAngle|null $angle angle
      *
      * @return self
      */

@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * RichTextAsset Class Doc Comment
  *
  * @category Class
  * @description The RichTextAsset provides advanced text rendering with support for custom fonts, gradients, shadows, strokes, animations, and styling options. It offers more flexibility and visual effects than the basic TextAsset.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -60,15 +60,15 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'type' => 'string',
         'text' => 'string',
-        'font' => '\ShotstackClient\Model\RichTextFont',
-        'style' => '\ShotstackClient\Model\RichTextStyle',
-        'stroke' => '\ShotstackClient\Model\RichTextStroke',
-        'shadow' => '\ShotstackClient\Model\RichTextShadow',
-        'background' => '\ShotstackClient\Model\RichTextBackground',
-        'border' => '\ShotstackClient\Model\RichTextAssetBorder',
-        'padding' => '\ShotstackClient\Model\RichTextAssetPadding',
-        'align' => '\ShotstackClient\Model\RichTextAlignment',
-        'animation' => '\ShotstackClient\Model\RichTextAnimation'
+        'font' => '\Shotstack\Client\Model\RichTextFont',
+        'style' => '\Shotstack\Client\Model\RichTextStyle',
+        'stroke' => '\Shotstack\Client\Model\RichTextStroke',
+        'shadow' => '\Shotstack\Client\Model\RichTextShadow',
+        'background' => '\Shotstack\Client\Model\RichTextBackground',
+        'border' => '\Shotstack\Client\Model\RichTextBorder',
+        'padding' => '\Shotstack\Client\Model\RichTextAssetPadding',
+        'align' => '\Shotstack\Client\Model\RichTextAlignment',
+        'animation' => '\Shotstack\Client\Model\RichTextAnimation'
     ];
 
     /**
@@ -463,7 +463,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets font
      *
-     * @return \ShotstackClient\Model\RichTextFont|null
+     * @return \Shotstack\Client\Model\RichTextFont|null
      */
     public function getFont()
     {
@@ -473,7 +473,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets font
      *
-     * @param \ShotstackClient\Model\RichTextFont|null $font font
+     * @param \Shotstack\Client\Model\RichTextFont|null $font font
      *
      * @return self
      */
@@ -490,7 +490,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets style
      *
-     * @return \ShotstackClient\Model\RichTextStyle|null
+     * @return \Shotstack\Client\Model\RichTextStyle|null
      */
     public function getStyle()
     {
@@ -500,7 +500,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets style
      *
-     * @param \ShotstackClient\Model\RichTextStyle|null $style style
+     * @param \Shotstack\Client\Model\RichTextStyle|null $style style
      *
      * @return self
      */
@@ -517,7 +517,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets stroke
      *
-     * @return \ShotstackClient\Model\RichTextStroke|null
+     * @return \Shotstack\Client\Model\RichTextStroke|null
      */
     public function getStroke()
     {
@@ -527,7 +527,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets stroke
      *
-     * @param \ShotstackClient\Model\RichTextStroke|null $stroke stroke
+     * @param \Shotstack\Client\Model\RichTextStroke|null $stroke stroke
      *
      * @return self
      */
@@ -544,7 +544,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets shadow
      *
-     * @return \ShotstackClient\Model\RichTextShadow|null
+     * @return \Shotstack\Client\Model\RichTextShadow|null
      */
     public function getShadow()
     {
@@ -554,7 +554,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets shadow
      *
-     * @param \ShotstackClient\Model\RichTextShadow|null $shadow shadow
+     * @param \Shotstack\Client\Model\RichTextShadow|null $shadow shadow
      *
      * @return self
      */
@@ -571,7 +571,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets background
      *
-     * @return \ShotstackClient\Model\RichTextBackground|null
+     * @return \Shotstack\Client\Model\RichTextBackground|null
      */
     public function getBackground()
     {
@@ -581,7 +581,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets background
      *
-     * @param \ShotstackClient\Model\RichTextBackground|null $background background
+     * @param \Shotstack\Client\Model\RichTextBackground|null $background background
      *
      * @return self
      */
@@ -598,7 +598,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets border
      *
-     * @return \ShotstackClient\Model\RichTextAssetBorder|null
+     * @return \Shotstack\Client\Model\RichTextBorder|null
      */
     public function getBorder()
     {
@@ -608,7 +608,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets border
      *
-     * @param \ShotstackClient\Model\RichTextAssetBorder|null $border border
+     * @param \Shotstack\Client\Model\RichTextBorder|null $border border
      *
      * @return self
      */
@@ -625,7 +625,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets padding
      *
-     * @return \ShotstackClient\Model\RichTextAssetPadding|null
+     * @return \Shotstack\Client\Model\RichTextAssetPadding|null
      */
     public function getPadding()
     {
@@ -635,7 +635,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets padding
      *
-     * @param \ShotstackClient\Model\RichTextAssetPadding|null $padding padding
+     * @param \Shotstack\Client\Model\RichTextAssetPadding|null $padding padding
      *
      * @return self
      */
@@ -652,7 +652,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets align
      *
-     * @return \ShotstackClient\Model\RichTextAlignment|null
+     * @return \Shotstack\Client\Model\RichTextAlignment|null
      */
     public function getAlign()
     {
@@ -662,7 +662,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets align
      *
-     * @param \ShotstackClient\Model\RichTextAlignment|null $align align
+     * @param \Shotstack\Client\Model\RichTextAlignment|null $align align
      *
      * @return self
      */
@@ -679,7 +679,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets animation
      *
-     * @return \ShotstackClient\Model\RichTextAnimation|null
+     * @return \Shotstack\Client\Model\RichTextAnimation|null
      */
     public function getAnimation()
     {
@@ -689,7 +689,7 @@ class RichTextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets animation
      *
-     * @param \ShotstackClient\Model\RichTextAnimation|null $animation animation
+     * @param \Shotstack\Client\Model\RichTextAnimation|null $animation animation
      *
      * @return self
      */

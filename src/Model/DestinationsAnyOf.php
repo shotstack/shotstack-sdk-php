@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * DestinationsAnyOf Class Doc Comment
  *
  * @category Class
- * @description Send videos to TikTok. TikTok credentials are required and added via the [dashboard](https://dashboard.shotstack.io/integrations/tiktok), not in the request.
- * @package  ShotstackClient
+ * @description **Notice: The TikTok destination is deprecated.** It continues to work, with no behaviour change for existing integrations. Send videos to TikTok. TikTok credentials are required and added via the [dashboard](https://dashboard.shotstack.io/integrations/tiktok), not in the request.
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -59,7 +59,7 @@ class DestinationsAnyOf implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static $openAPITypes = [
         'provider' => 'string',
-        'options' => '\ShotstackClient\Model\DestinationsAnyOfOptions'
+        'options' => '\Shotstack\Client\Model\DestinationsAnyOfOptions'
     ];
 
     /**
@@ -330,7 +330,8 @@ class DestinationsAnyOf implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets options
      *
-     * @return \ShotstackClient\Model\DestinationsAnyOfOptions|null
+     * @return \Shotstack\Client\Model\DestinationsAnyOfOptions|null
+     * @deprecated
      */
     public function getOptions()
     {
@@ -340,9 +341,10 @@ class DestinationsAnyOf implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets options
      *
-     * @param \ShotstackClient\Model\DestinationsAnyOfOptions|null $options options
+     * @param \Shotstack\Client\Model\DestinationsAnyOfOptions|null $options options
      *
      * @return self
+     * @deprecated
      */
     public function setOptions($options)
     {

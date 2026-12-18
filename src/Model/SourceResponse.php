@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * SourceResponse Class Doc Comment
  *
  * @category Class
  * @description The response returned by the Ingest API [get source](#get-source) request. Includes details of the ingested source file. The response follows the [json:api](https://jsonapi.org/) specification.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -58,7 +58,7 @@ class SourceResponse implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => '\ShotstackClient\Model\SourceResponseData'
+        'data' => '\Shotstack\Client\Model\SourceResponseData'
     ];
 
     /**
@@ -296,7 +296,7 @@ class SourceResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets data
      *
-     * @return \ShotstackClient\Model\SourceResponseData
+     * @return \Shotstack\Client\Model\SourceResponseData
      */
     public function getData()
     {
@@ -306,7 +306,7 @@ class SourceResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets data
      *
-     * @param \ShotstackClient\Model\SourceResponseData $data data
+     * @param \Shotstack\Client\Model\SourceResponseData $data data
      *
      * @return self
      */

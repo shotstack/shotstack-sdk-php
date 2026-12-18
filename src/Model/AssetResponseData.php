@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * AssetResponseData Class Doc Comment
  *
  * @category Class
  * @description The type of resource (an asset) and attributes of the asset.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -59,7 +59,7 @@ class AssetResponseData implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static $openAPITypes = [
         'type' => 'string',
-        'attributes' => '\ShotstackClient\Model\AssetResponseAttributes'
+        'attributes' => '\Shotstack\Client\Model\AssetResponseAttributes'
     ];
 
     /**
@@ -333,7 +333,7 @@ class AssetResponseData implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets attributes
      *
-     * @return \ShotstackClient\Model\AssetResponseAttributes
+     * @return \Shotstack\Client\Model\AssetResponseAttributes
      */
     public function getAttributes()
     {
@@ -343,7 +343,7 @@ class AssetResponseData implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets attributes
      *
-     * @param \ShotstackClient\Model\AssetResponseAttributes $attributes attributes
+     * @param \Shotstack\Client\Model\AssetResponseAttributes $attributes attributes
      *
      * @return self
      */

@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * DolbyEnhancement Class Doc Comment
  *
  * @category Class
  * @description Dolby.io audio enhancement provider. Credentials are required and must be added via the  [dashboard](https://dashboard.shotstack.io/integrations/dolby), not in the request.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -59,7 +59,7 @@ class DolbyEnhancement implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'provider' => 'string',
-        'options' => '\ShotstackClient\Model\DolbyEnhancementOptions'
+        'options' => '\Shotstack\Client\Model\DolbyEnhancementOptions'
     ];
 
     /**
@@ -333,7 +333,7 @@ class DolbyEnhancement implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets options
      *
-     * @return \ShotstackClient\Model\DolbyEnhancementOptions
+     * @return \Shotstack\Client\Model\DolbyEnhancementOptions
      */
     public function getOptions()
     {
@@ -343,7 +343,7 @@ class DolbyEnhancement implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets options
      *
-     * @param \ShotstackClient\Model\DolbyEnhancementOptions $options options
+     * @param \Shotstack\Client\Model\DolbyEnhancementOptions $options options
      *
      * @return self
      */

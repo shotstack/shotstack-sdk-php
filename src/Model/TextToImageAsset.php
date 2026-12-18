@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * TextToImageAsset Class Doc Comment
  *
  * @category Class
- * @description The TextToImageAsset lets you create a dynamic image from a text prompt.
- * @package  ShotstackClient
+ * @description **Notice: TextToImageAsset is deprecated. Use [ImageAsset](#tocs_imageasset) with &#x60;prompt&#x60; instead.** This type continues to function and is internally rewritten to ImageAsset; no behaviour change for existing integrations.  The TextToImageAsset lets you create a dynamic image from a text prompt.
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -62,7 +62,7 @@ class TextToImageAsset implements ModelInterface, ArrayAccess, \JsonSerializable
         'prompt' => 'string',
         'width' => 'int',
         'height' => 'int',
-        'crop' => '\ShotstackClient\Model\Crop'
+        'crop' => '\Shotstack\Client\Model\Crop'
     ];
 
     /**
@@ -467,7 +467,7 @@ class TextToImageAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets crop
      *
-     * @return \ShotstackClient\Model\Crop|null
+     * @return \Shotstack\Client\Model\Crop|null
      */
     public function getCrop()
     {
@@ -477,7 +477,7 @@ class TextToImageAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets crop
      *
-     * @param \ShotstackClient\Model\Crop|null $crop crop
+     * @param \Shotstack\Client\Model\Crop|null $crop crop
      *
      * @return self
      */

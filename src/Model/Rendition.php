@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * Rendition Class Doc Comment
  *
  * @category Class
  * @description A rendition is a new output file that is generated from the source. The rendition can be encoded to a different format and have transformations applied to it such as resizing, cropping, etc...
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -59,16 +59,16 @@ class Rendition implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'format' => 'string',
-        'size' => '\ShotstackClient\Model\Size',
+        'size' => '\Shotstack\Client\Model\Size',
         'fit' => 'string',
         'resolution' => 'string',
         'quality' => 'int',
         'fps' => 'float',
-        'speed' => '\ShotstackClient\Model\Speed',
+        'speed' => '\Shotstack\Client\Model\Speed',
         'keyframe_interval' => 'int',
         'fix_offset' => 'bool',
         'fix_rotation' => 'bool',
-        'enhance' => '\ShotstackClient\Model\Enhancements',
+        'enhance' => '\Shotstack\Client\Model\Enhancements',
         'filename' => 'string'
     ];
 
@@ -571,7 +571,7 @@ class Rendition implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets size
      *
-     * @return \ShotstackClient\Model\Size|null
+     * @return \Shotstack\Client\Model\Size|null
      */
     public function getSize()
     {
@@ -581,7 +581,7 @@ class Rendition implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets size
      *
-     * @param \ShotstackClient\Model\Size|null $size size
+     * @param \Shotstack\Client\Model\Size|null $size size
      *
      * @return self
      */
@@ -744,7 +744,7 @@ class Rendition implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets speed
      *
-     * @return \ShotstackClient\Model\Speed|null
+     * @return \Shotstack\Client\Model\Speed|null
      */
     public function getSpeed()
     {
@@ -754,7 +754,7 @@ class Rendition implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets speed
      *
-     * @param \ShotstackClient\Model\Speed|null $speed speed
+     * @param \Shotstack\Client\Model\Speed|null $speed speed
      *
      * @return self
      */
@@ -860,7 +860,7 @@ class Rendition implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets enhance
      *
-     * @return \ShotstackClient\Model\Enhancements|null
+     * @return \Shotstack\Client\Model\Enhancements|null
      */
     public function getEnhance()
     {
@@ -870,7 +870,7 @@ class Rendition implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets enhance
      *
-     * @param \ShotstackClient\Model\Enhancements|null $enhance enhance
+     * @param \Shotstack\Client\Model\Enhancements|null $enhance enhance
      *
      * @return self
      */

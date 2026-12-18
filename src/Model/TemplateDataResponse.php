@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * TemplateDataResponse Class Doc Comment
  *
  * @category Class
  * @description The template data including the template name and [Edit](#tocs_edit).
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class TemplateDataResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $openAPITypes = [
         'success' => 'bool',
         'message' => 'string',
-        'response' => '\ShotstackClient\Model\TemplateDataResponseData'
+        'response' => '\Shotstack\Client\Model\TemplateDataResponseData'
     ];
 
     /**
@@ -370,7 +370,7 @@ class TemplateDataResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets response
      *
-     * @return \ShotstackClient\Model\TemplateDataResponseData
+     * @return \Shotstack\Client\Model\TemplateDataResponseData
      */
     public function getResponse()
     {
@@ -380,7 +380,7 @@ class TemplateDataResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets response
      *
-     * @param \ShotstackClient\Model\TemplateDataResponseData $response response
+     * @param \Shotstack\Client\Model\TemplateDataResponseData $response response
      *
      * @return self
      */

@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * RenderResponse Class Doc Comment
  *
  * @category Class
  * @description The response received after a [render status request](#get-render-status) is submitted. The response includes  details about status of a render and the output URL.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class RenderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'success' => 'bool',
         'message' => 'string',
-        'response' => '\ShotstackClient\Model\RenderResponseData'
+        'response' => '\Shotstack\Client\Model\RenderResponseData'
     ];
 
     /**
@@ -370,7 +370,7 @@ class RenderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets response
      *
-     * @return \ShotstackClient\Model\RenderResponseData
+     * @return \Shotstack\Client\Model\RenderResponseData
      */
     public function getResponse()
     {
@@ -380,7 +380,7 @@ class RenderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets response
      *
-     * @param \ShotstackClient\Model\RenderResponseData $response response
+     * @param \Shotstack\Client\Model\RenderResponseData $response response
      *
      * @return self
      */

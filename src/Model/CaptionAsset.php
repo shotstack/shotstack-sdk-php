@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * CaptionAsset Class Doc Comment
  *
  * @category Class
- * @description The CaptionAsset is used to add captions (subtitles) to a video. It uses a supplied SRT or VTT file which will be read and burnt to the video.  Captions can be applied independently from a video or audio file for greater flexibility with styling and layout. For example you can scale, position or crop a video without modifying the captions.  To sync captions with a video or audio file use a [Video](#tocs_videoasset) or [Audio](#tocs_audioasset) with matching start and end time.
- * @package  ShotstackClient
+ * @description **Notice: The CaptionAsset is deprecated, use the [RichCaptionAsset](#tocs_richcaptionasset) instead.**  The CaptionAsset is used to add captions (subtitles) to a video. It uses a supplied SRT or VTT file which will be read and burnt to the video.  Captions can be applied independently from a video or audio file for greater flexibility with styling and layout. For example you can scale, position or crop a video without modifying the captions.  To sync captions with a video or audio file use a [Video](#tocs_videoasset) or [Audio](#tocs_audioasset) with matching start and end time.
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -60,9 +60,9 @@ class CaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'type' => 'string',
         'src' => 'string',
-        'font' => '\ShotstackClient\Model\CaptionFont',
-        'background' => '\ShotstackClient\Model\CaptionBackground',
-        'margin' => '\ShotstackClient\Model\CaptionMargin',
+        'font' => '\Shotstack\Client\Model\CaptionFont',
+        'background' => '\Shotstack\Client\Model\CaptionBackground',
+        'margin' => '\Shotstack\Client\Model\CaptionMargin',
         'trim' => 'float',
         'speed' => 'float'
     ];
@@ -451,7 +451,7 @@ class CaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets font
      *
-     * @return \ShotstackClient\Model\CaptionFont|null
+     * @return \Shotstack\Client\Model\CaptionFont|null
      */
     public function getFont()
     {
@@ -461,7 +461,7 @@ class CaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets font
      *
-     * @param \ShotstackClient\Model\CaptionFont|null $font font
+     * @param \Shotstack\Client\Model\CaptionFont|null $font font
      *
      * @return self
      */
@@ -478,7 +478,7 @@ class CaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets background
      *
-     * @return \ShotstackClient\Model\CaptionBackground|null
+     * @return \Shotstack\Client\Model\CaptionBackground|null
      */
     public function getBackground()
     {
@@ -488,7 +488,7 @@ class CaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets background
      *
-     * @param \ShotstackClient\Model\CaptionBackground|null $background background
+     * @param \Shotstack\Client\Model\CaptionBackground|null $background background
      *
      * @return self
      */
@@ -505,7 +505,7 @@ class CaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets margin
      *
-     * @return \ShotstackClient\Model\CaptionMargin|null
+     * @return \Shotstack\Client\Model\CaptionMargin|null
      */
     public function getMargin()
     {
@@ -515,7 +515,7 @@ class CaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets margin
      *
-     * @param \ShotstackClient\Model\CaptionMargin|null $margin margin
+     * @param \Shotstack\Client\Model\CaptionMargin|null $margin margin
      *
      * @return self
      */

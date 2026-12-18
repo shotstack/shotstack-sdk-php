@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * MuxDestination Class Doc Comment
  *
  * @category Class
- * @description Send videos to the [Mux](https://shotstack.io/docs/guide/serving-assets/destinations/mux/) video hosting and streaming service. Mux credentials are required and added via the [dashboard](https://dashboard.shotstack.io/integrations/mux), not in the request.
- * @package  ShotstackClient
+ * @description **Notice: The Mux destination is deprecated.** It continues to work, with no behaviour change for existing integrations. Send videos to the [Mux](https://www.mux.com/docs) video hosting and streaming service. Mux credentials are required and added via the [dashboard](https://dashboard.shotstack.io/integrations/mux), not in the request.
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -59,7 +59,7 @@ class MuxDestination implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'provider' => 'string',
-        'options' => '\ShotstackClient\Model\MuxDestinationOptions'
+        'options' => '\Shotstack\Client\Model\MuxDestinationOptions'
     ];
 
     /**
@@ -330,7 +330,8 @@ class MuxDestination implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets options
      *
-     * @return \ShotstackClient\Model\MuxDestinationOptions|null
+     * @return \Shotstack\Client\Model\MuxDestinationOptions|null
+     * @deprecated
      */
     public function getOptions()
     {
@@ -340,9 +341,10 @@ class MuxDestination implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets options
      *
-     * @param \ShotstackClient\Model\MuxDestinationOptions|null $options options
+     * @param \Shotstack\Client\Model\MuxDestinationOptions|null $options options
      *
      * @return self
+     * @deprecated
      */
     public function setOptions($options)
     {

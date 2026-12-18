@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * GoogleDriveDestination Class Doc Comment
  *
  * @category Class
  * @description Send rendered videos and assets to the [Google Drive](https://shotstack.io/docs/guide/serving-assets/destinations/google-drive/) cloud storage service. Google Drive uses OAuth and you must authenticate and link your Google account via  [dashboard](https://dashboard.shotstack.io/integrations/google-drive), not in the request.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -59,7 +59,7 @@ class GoogleDriveDestination implements ModelInterface, ArrayAccess, \JsonSerial
       */
     protected static $openAPITypes = [
         'provider' => 'string',
-        'options' => '\ShotstackClient\Model\GoogleDriveDestinationOptions'
+        'options' => '\Shotstack\Client\Model\GoogleDriveDestinationOptions'
     ];
 
     /**
@@ -285,9 +285,6 @@ class GoogleDriveDestination implements ModelInterface, ArrayAccess, \JsonSerial
         if ($this->container['provider'] === null) {
             $invalidProperties[] = "'provider' can't be null";
         }
-        if ($this->container['options'] === null) {
-            $invalidProperties[] = "'options' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -333,7 +330,7 @@ class GoogleDriveDestination implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets options
      *
-     * @return \ShotstackClient\Model\GoogleDriveDestinationOptions
+     * @return \Shotstack\Client\Model\GoogleDriveDestinationOptions|null
      */
     public function getOptions()
     {
@@ -343,7 +340,7 @@ class GoogleDriveDestination implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets options
      *
-     * @param \ShotstackClient\Model\GoogleDriveDestinationOptions $options options
+     * @param \Shotstack\Client\Model\GoogleDriveDestinationOptions|null $options options
      *
      * @return self
      */

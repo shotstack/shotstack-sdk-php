@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * ImageToVideoAsset Class Doc Comment
  *
  * @category Class
- * @description The ImageToVideoAsset lets you create a video from an image and a text prompt.
- * @package  ShotstackClient
+ * @description **Notice: ImageToVideoAsset is deprecated. Use [VideoAsset](#tocs_videoasset) with &#x60;prompt&#x60;, a &#x60;model&#x60; that accepts a starting image, and that image in &#x60;options.startSrc&#x60; — for example &#x60;seedance-2.0-image-to-video&#x60;.** This type continues to function and is internally rewritten to VideoAsset; no behaviour change for existing integrations.  The ImageToVideoAsset lets you create a video from an image and a text prompt.
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -63,7 +63,7 @@ class ImageToVideoAsset implements ModelInterface, ArrayAccess, \JsonSerializabl
         'prompt' => 'string',
         'aspect_ratio' => 'string',
         'speed' => 'float',
-        'crop' => '\ShotstackClient\Model\Crop'
+        'crop' => '\Shotstack\Client\Model\Crop'
     ];
 
     /**
@@ -570,7 +570,7 @@ class ImageToVideoAsset implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets crop
      *
-     * @return \ShotstackClient\Model\Crop|null
+     * @return \Shotstack\Client\Model\Crop|null
      */
     public function getCrop()
     {
@@ -580,7 +580,7 @@ class ImageToVideoAsset implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets crop
      *
-     * @param \ShotstackClient\Model\Crop|null $crop crop
+     * @param \Shotstack\Client\Model\Crop|null $crop crop
      *
      * @return self
      */

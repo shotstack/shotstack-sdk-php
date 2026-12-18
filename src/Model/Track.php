@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * Track Class Doc Comment
  *
  * @category Class
  * @description A track contains an array of clips. Tracks are layered on top of each other in the order in the array. The top most track will render on top of those below it.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -58,7 +58,7 @@ class Track implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'clips' => '\ShotstackClient\Model\Clip[]'
+        'clips' => '\Shotstack\Client\Model\Clip[]'
     ];
 
     /**
@@ -300,7 +300,7 @@ class Track implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets clips
      *
-     * @return \ShotstackClient\Model\Clip[]
+     * @return \Shotstack\Client\Model\Clip[]
      */
     public function getClips()
     {
@@ -310,7 +310,7 @@ class Track implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets clips
      *
-     * @param \ShotstackClient\Model\Clip[] $clips An array of Clips comprising of TitleClip, ImageClip or VideoClip.
+     * @param \Shotstack\Client\Model\Clip[] $clips An array of Clips comprising of TitleClip, ImageClip or VideoClip.
      *
      * @return self
      */

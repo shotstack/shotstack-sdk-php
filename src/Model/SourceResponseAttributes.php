@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * SourceResponseAttributes Class Doc Comment
  *
  * @category Class
  * @description The id and attributes of the source file.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -63,7 +63,7 @@ class SourceResponseAttributes implements ModelInterface, ArrayAccess, \JsonSeri
         'input' => 'string',
         'source' => 'string',
         'status' => 'string',
-        'outputs' => '\ShotstackClient\Model\OutputsResponse',
+        'outputs' => '\Shotstack\Client\Model\OutputsResponse',
         'width' => 'int',
         'height' => 'int',
         'duration' => 'float',
@@ -553,7 +553,7 @@ class SourceResponseAttributes implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets outputs
      *
-     * @return \ShotstackClient\Model\OutputsResponse|null
+     * @return \Shotstack\Client\Model\OutputsResponse|null
      */
     public function getOutputs()
     {
@@ -563,7 +563,7 @@ class SourceResponseAttributes implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets outputs
      *
-     * @param \ShotstackClient\Model\OutputsResponse|null $outputs outputs
+     * @param \Shotstack\Client\Model\OutputsResponse|null $outputs outputs
      *
      * @return self
      */

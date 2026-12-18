@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * TitleAsset Class Doc Comment
  *
  * @category Class
- * @description **Notice: The TitleAsset is deprecated, use the [TextAsset](#tocs_textasset) instead.**  The TitleAsset clip type lets you create video titles from a text string and apply styling and positioning.
- * @package  ShotstackClient
+ * @description **Notice: The TitleAsset is deprecated, use the [RichTextAsset](#tocs_richtextasset) instead.**  The TitleAsset clip type lets you create video titles from a text string and apply styling and positioning.
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -65,7 +65,7 @@ class TitleAsset implements ModelInterface, ArrayAccess, \JsonSerializable
         'size' => 'string',
         'background' => 'string',
         'position' => 'string',
-        'offset' => '\ShotstackClient\Model\Offset'
+        'offset' => '\Shotstack\Client\Model\Offset'
     ];
 
     /**
@@ -711,7 +711,7 @@ class TitleAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets offset
      *
-     * @return \ShotstackClient\Model\Offset|null
+     * @return \Shotstack\Client\Model\Offset|null
      */
     public function getOffset()
     {
@@ -721,7 +721,7 @@ class TitleAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets offset
      *
-     * @param \ShotstackClient\Model\Offset|null $offset offset
+     * @param \Shotstack\Client\Model\Offset|null $offset offset
      *
      * @return self
      */

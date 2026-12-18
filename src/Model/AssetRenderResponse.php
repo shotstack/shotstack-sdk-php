@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * AssetRenderResponse Class Doc Comment
  *
  * @category Class
  * @description The response returned by the Serve API [get asset by render id](#get-asset-by-render-id) request. The response  is an array of asset resources, including video, image, audio, thumbnail and poster image. The response follows  the [json:api](https://jsonapi.org/) specification.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -58,7 +58,7 @@ class AssetRenderResponse implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => '\ShotstackClient\Model\AssetResponseData[]'
+        'data' => '\Shotstack\Client\Model\AssetResponseData[]'
     ];
 
     /**
@@ -296,7 +296,7 @@ class AssetRenderResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets data
      *
-     * @return \ShotstackClient\Model\AssetResponseData[]
+     * @return \Shotstack\Client\Model\AssetResponseData[]
      */
     public function getData()
     {
@@ -306,7 +306,7 @@ class AssetRenderResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets data
      *
-     * @param \ShotstackClient\Model\AssetResponseData[] $data An array of asset resources grouped by render id.
+     * @param \Shotstack\Client\Model\AssetResponseData[] $data An array of asset resources grouped by render id.
      *
      * @return self
      */

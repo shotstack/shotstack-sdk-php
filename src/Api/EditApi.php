@@ -4,7 +4,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -25,7 +25,7 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Api;
+namespace Shotstack\Client\Api;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
@@ -34,16 +34,16 @@ use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Psr7\MultipartStream;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\RequestOptions;
-use ShotstackClient\ApiException;
-use ShotstackClient\Configuration;
-use ShotstackClient\HeaderSelector;
-use ShotstackClient\ObjectSerializer;
+use Shotstack\Client\ApiException;
+use Shotstack\Client\Configuration;
+use Shotstack\Client\HeaderSelector;
+use Shotstack\Client\ObjectSerializer;
 
 /**
  * EditApi Class Doc Comment
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -74,6 +74,15 @@ class EditApi
         'deleteTemplate' => [
             'application/json',
         ],
+        'getGenerate' => [
+            'application/json',
+        ],
+        'getModel' => [
+            'application/json',
+        ],
+        'getModels' => [
+            'application/json',
+        ],
         'getRender' => [
             'application/json',
         ],
@@ -81,6 +90,12 @@ class EditApi
             'application/json',
         ],
         'getTemplates' => [
+            'application/json',
+        ],
+        'postGenerate' => [
+            'application/json',
+        ],
+        'postGenerateQuote' => [
             'application/json',
         ],
         'postRender' => [
@@ -154,7 +169,7 @@ class EditApi
      * @param  string $id The id of the template in UUID format (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteTemplate'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return void
      */
@@ -171,7 +186,7 @@ class EditApi
      * @param  string $id The id of the template in UUID format (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteTemplate'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of null, HTTP status code, HTTP response headers (array of strings)
      */
@@ -384,6 +399,1042 @@ class EditApi
     }
 
     /**
+     * Operation getGenerate
+     *
+     * Get Generation Status
+     *
+     * @param  string $id The generation job id returned by the generate endpoint. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGenerate'] to see the possible values for this operation
+     *
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Shotstack\Client\Model\GenerationResponse|\Shotstack\Client\Model\GenerationResponse|\Shotstack\Client\Model\GenerationErrorResponse
+     */
+    public function getGenerate($id, string $contentType = self::contentTypes['getGenerate'][0])
+    {
+        list($response) = $this->getGenerateWithHttpInfo($id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getGenerateWithHttpInfo
+     *
+     * Get Generation Status
+     *
+     * @param  string $id The generation job id returned by the generate endpoint. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGenerate'] to see the possible values for this operation
+     *
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Shotstack\Client\Model\GenerationResponse|\Shotstack\Client\Model\GenerationResponse|\Shotstack\Client\Model\GenerationErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getGenerateWithHttpInfo($id, string $contentType = self::contentTypes['getGenerate'][0])
+    {
+        $request = $this->getGenerateRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Shotstack\Client\Model\GenerationResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Shotstack\Client\Model\GenerationResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\GenerationResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 202:
+                    if ('\Shotstack\Client\Model\GenerationResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Shotstack\Client\Model\GenerationResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\GenerationResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Shotstack\Client\Model\GenerationErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Shotstack\Client\Model\GenerationErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\GenerationErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Shotstack\Client\Model\GenerationResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Shotstack\Client\Model\GenerationResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 202:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Shotstack\Client\Model\GenerationResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Shotstack\Client\Model\GenerationErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getGenerateAsync
+     *
+     * Get Generation Status
+     *
+     * @param  string $id The generation job id returned by the generate endpoint. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGenerate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getGenerateAsync($id, string $contentType = self::contentTypes['getGenerate'][0])
+    {
+        return $this->getGenerateAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getGenerateAsyncWithHttpInfo
+     *
+     * Get Generation Status
+     *
+     * @param  string $id The generation job id returned by the generate endpoint. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGenerate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getGenerateAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getGenerate'][0])
+    {
+        $returnType = '\Shotstack\Client\Model\GenerationResponse';
+        $request = $this->getGenerateRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getGenerate'
+     *
+     * @param  string $id The generation job id returned by the generate endpoint. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGenerate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getGenerateRequest($id, string $contentType = self::contentTypes['getGenerate'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling getGenerate'
+            );
+        }
+
+
+        $resourcePath = '/generate/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-api-key');
+        if ($apiKey !== null) {
+            $headers['x-api-key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getModel
+     *
+     * Get Generation Model
+     *
+     * @param  string $id The model identifier, as returned by the list endpoint. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getModel'] to see the possible values for this operation
+     *
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Shotstack\Client\Model\GenerationModel|\Shotstack\Client\Model\GenerationModelErrorResponse
+     */
+    public function getModel($id, string $contentType = self::contentTypes['getModel'][0])
+    {
+        list($response) = $this->getModelWithHttpInfo($id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getModelWithHttpInfo
+     *
+     * Get Generation Model
+     *
+     * @param  string $id The model identifier, as returned by the list endpoint. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getModel'] to see the possible values for this operation
+     *
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Shotstack\Client\Model\GenerationModel|\Shotstack\Client\Model\GenerationModelErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getModelWithHttpInfo($id, string $contentType = self::contentTypes['getModel'][0])
+    {
+        $request = $this->getModelRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Shotstack\Client\Model\GenerationModel' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Shotstack\Client\Model\GenerationModel' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\GenerationModel', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Shotstack\Client\Model\GenerationModelErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Shotstack\Client\Model\GenerationModelErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\GenerationModelErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Shotstack\Client\Model\GenerationModel';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Shotstack\Client\Model\GenerationModel',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Shotstack\Client\Model\GenerationModelErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getModelAsync
+     *
+     * Get Generation Model
+     *
+     * @param  string $id The model identifier, as returned by the list endpoint. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getModel'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getModelAsync($id, string $contentType = self::contentTypes['getModel'][0])
+    {
+        return $this->getModelAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getModelAsyncWithHttpInfo
+     *
+     * Get Generation Model
+     *
+     * @param  string $id The model identifier, as returned by the list endpoint. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getModel'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getModelAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getModel'][0])
+    {
+        $returnType = '\Shotstack\Client\Model\GenerationModel';
+        $request = $this->getModelRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getModel'
+     *
+     * @param  string $id The model identifier, as returned by the list endpoint. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getModel'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getModelRequest($id, string $contentType = self::contentTypes['getModel'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling getModel'
+            );
+        }
+
+
+        $resourcePath = '/models/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-api-key');
+        if ($apiKey !== null) {
+            $headers['x-api-key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getModels
+     *
+     * List Generation Models
+     *
+     * @param  string $expand Set to &#x60;options&#x60; to include each model&#39;s option schema in the list. Omitted by default to keep the response small. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getModels'] to see the possible values for this operation
+     *
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Shotstack\Client\Model\GenerationModelListResponse
+     */
+    public function getModels($expand = null, string $contentType = self::contentTypes['getModels'][0])
+    {
+        list($response) = $this->getModelsWithHttpInfo($expand, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getModelsWithHttpInfo
+     *
+     * List Generation Models
+     *
+     * @param  string $expand Set to &#x60;options&#x60; to include each model&#39;s option schema in the list. Omitted by default to keep the response small. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getModels'] to see the possible values for this operation
+     *
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Shotstack\Client\Model\GenerationModelListResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getModelsWithHttpInfo($expand = null, string $contentType = self::contentTypes['getModels'][0])
+    {
+        $request = $this->getModelsRequest($expand, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Shotstack\Client\Model\GenerationModelListResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Shotstack\Client\Model\GenerationModelListResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\GenerationModelListResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Shotstack\Client\Model\GenerationModelListResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Shotstack\Client\Model\GenerationModelListResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getModelsAsync
+     *
+     * List Generation Models
+     *
+     * @param  string $expand Set to &#x60;options&#x60; to include each model&#39;s option schema in the list. Omitted by default to keep the response small. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getModels'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getModelsAsync($expand = null, string $contentType = self::contentTypes['getModels'][0])
+    {
+        return $this->getModelsAsyncWithHttpInfo($expand, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getModelsAsyncWithHttpInfo
+     *
+     * List Generation Models
+     *
+     * @param  string $expand Set to &#x60;options&#x60; to include each model&#39;s option schema in the list. Omitted by default to keep the response small. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getModels'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getModelsAsyncWithHttpInfo($expand = null, string $contentType = self::contentTypes['getModels'][0])
+    {
+        $returnType = '\Shotstack\Client\Model\GenerationModelListResponse';
+        $request = $this->getModelsRequest($expand, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getModels'
+     *
+     * @param  string $expand Set to &#x60;options&#x60; to include each model&#39;s option schema in the list. Omitted by default to keep the response small. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getModels'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getModelsRequest($expand = null, string $contentType = self::contentTypes['getModels'][0])
+    {
+
+
+
+        $resourcePath = '/models';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $expand,
+            'expand', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-api-key');
+        if ($apiKey !== null) {
+            $headers['x-api-key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation getRender
      *
      * Get Render Status
@@ -393,9 +1444,9 @@ class EditApi
      * @param  bool $merged Used when data is set to true, it will show the [merge fields](#tocs_mergefield) merged in to the data response. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getRender'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ShotstackClient\Model\RenderResponse
+     * @return \Shotstack\Client\Model\RenderResponse
      */
     public function getRender($id, $data = null, $merged = null, string $contentType = self::contentTypes['getRender'][0])
     {
@@ -413,9 +1464,9 @@ class EditApi
      * @param  bool $merged Used when data is set to true, it will show the [merge fields](#tocs_mergefield) merged in to the data response. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getRender'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ShotstackClient\Model\RenderResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Shotstack\Client\Model\RenderResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function getRenderWithHttpInfo($id, $data = null, $merged = null, string $contentType = self::contentTypes['getRender'][0])
     {
@@ -458,11 +1509,11 @@ class EditApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\ShotstackClient\Model\RenderResponse' === '\SplFileObject') {
+                    if ('\Shotstack\Client\Model\RenderResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ShotstackClient\Model\RenderResponse' !== 'string') {
+                        if ('\Shotstack\Client\Model\RenderResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -480,13 +1531,13 @@ class EditApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ShotstackClient\Model\RenderResponse', []),
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\RenderResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
             }
 
-            $returnType = '\ShotstackClient\Model\RenderResponse';
+            $returnType = '\Shotstack\Client\Model\RenderResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -519,7 +1570,7 @@ class EditApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ShotstackClient\Model\RenderResponse',
+                        '\Shotstack\Client\Model\RenderResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -567,7 +1618,7 @@ class EditApi
      */
     public function getRenderAsyncWithHttpInfo($id, $data = null, $merged = null, string $contentType = self::contentTypes['getRender'][0])
     {
-        $returnType = '\ShotstackClient\Model\RenderResponse';
+        $returnType = '\Shotstack\Client\Model\RenderResponse';
         $request = $this->getRenderRequest($id, $data, $merged, $contentType);
 
         return $this->client
@@ -736,9 +1787,9 @@ class EditApi
      * @param  string $id The id of the template in UUID format (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTemplate'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ShotstackClient\Model\TemplateDataResponse
+     * @return \Shotstack\Client\Model\TemplateDataResponse
      */
     public function getTemplate($id, string $contentType = self::contentTypes['getTemplate'][0])
     {
@@ -754,9 +1805,9 @@ class EditApi
      * @param  string $id The id of the template in UUID format (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTemplate'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ShotstackClient\Model\TemplateDataResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Shotstack\Client\Model\TemplateDataResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTemplateWithHttpInfo($id, string $contentType = self::contentTypes['getTemplate'][0])
     {
@@ -799,11 +1850,11 @@ class EditApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\ShotstackClient\Model\TemplateDataResponse' === '\SplFileObject') {
+                    if ('\Shotstack\Client\Model\TemplateDataResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ShotstackClient\Model\TemplateDataResponse' !== 'string') {
+                        if ('\Shotstack\Client\Model\TemplateDataResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -821,13 +1872,13 @@ class EditApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ShotstackClient\Model\TemplateDataResponse', []),
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\TemplateDataResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
             }
 
-            $returnType = '\ShotstackClient\Model\TemplateDataResponse';
+            $returnType = '\Shotstack\Client\Model\TemplateDataResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -860,7 +1911,7 @@ class EditApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ShotstackClient\Model\TemplateDataResponse',
+                        '\Shotstack\Client\Model\TemplateDataResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -904,7 +1955,7 @@ class EditApi
      */
     public function getTemplateAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getTemplate'][0])
     {
-        $returnType = '\ShotstackClient\Model\TemplateDataResponse';
+        $returnType = '\Shotstack\Client\Model\TemplateDataResponse';
         $request = $this->getTemplateRequest($id, $contentType);
 
         return $this->client
@@ -1050,9 +2101,9 @@ class EditApi
      *
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTemplates'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ShotstackClient\Model\TemplateListResponse
+     * @return \Shotstack\Client\Model\TemplateListResponse
      */
     public function getTemplates(string $contentType = self::contentTypes['getTemplates'][0])
     {
@@ -1067,9 +2118,9 @@ class EditApi
      *
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTemplates'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ShotstackClient\Model\TemplateListResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Shotstack\Client\Model\TemplateListResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTemplatesWithHttpInfo(string $contentType = self::contentTypes['getTemplates'][0])
     {
@@ -1112,11 +2163,11 @@ class EditApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\ShotstackClient\Model\TemplateListResponse' === '\SplFileObject') {
+                    if ('\Shotstack\Client\Model\TemplateListResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ShotstackClient\Model\TemplateListResponse' !== 'string') {
+                        if ('\Shotstack\Client\Model\TemplateListResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -1134,13 +2185,13 @@ class EditApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ShotstackClient\Model\TemplateListResponse', []),
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\TemplateListResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
             }
 
-            $returnType = '\ShotstackClient\Model\TemplateListResponse';
+            $returnType = '\Shotstack\Client\Model\TemplateListResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -1173,7 +2224,7 @@ class EditApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ShotstackClient\Model\TemplateListResponse',
+                        '\Shotstack\Client\Model\TemplateListResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1215,7 +2266,7 @@ class EditApi
      */
     public function getTemplatesAsyncWithHttpInfo(string $contentType = self::contentTypes['getTemplates'][0])
     {
-        $returnType = '\ShotstackClient\Model\TemplateListResponse';
+        $returnType = '\Shotstack\Client\Model\TemplateListResponse';
         $request = $this->getTemplatesRequest($contentType);
 
         return $this->client
@@ -1336,16 +2387,893 @@ class EditApi
     }
 
     /**
+     * Operation postGenerate
+     *
+     * Generate Asset
+     *
+     * @param  \Shotstack\Client\Model\GenerationRequest $generation_request The asset to generate and, for models that generate to a duration, the length of the clip it fills. (required)
+     * @param  string $idempotency_key A key that makes this request its own generation. Retrying with the same key returns the job it first created instead of generating and billing again, and a new key generates afresh even when the asset matches an earlier one. Without a key, identical assets share one cached result. For 24 hours a key reused for a different asset is rejected; after that it returns its first result. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGenerate'] to see the possible values for this operation
+     *
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Shotstack\Client\Model\GenerationResponse|\Shotstack\Client\Model\GenerationResponse|\Shotstack\Client\Model\GenerationErrorResponse|\Shotstack\Client\Model\GenerationErrorResponse|\Shotstack\Client\Model\GenerationErrorResponse|\Shotstack\Client\Model\GenerationErrorResponse|\Shotstack\Client\Model\GenerationErrorResponse|\Shotstack\Client\Model\GenerationErrorResponse
+     */
+    public function postGenerate($generation_request, $idempotency_key = null, string $contentType = self::contentTypes['postGenerate'][0])
+    {
+        list($response) = $this->postGenerateWithHttpInfo($generation_request, $idempotency_key, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation postGenerateWithHttpInfo
+     *
+     * Generate Asset
+     *
+     * @param  \Shotstack\Client\Model\GenerationRequest $generation_request The asset to generate and, for models that generate to a duration, the length of the clip it fills. (required)
+     * @param  string $idempotency_key A key that makes this request its own generation. Retrying with the same key returns the job it first created instead of generating and billing again, and a new key generates afresh even when the asset matches an earlier one. Without a key, identical assets share one cached result. For 24 hours a key reused for a different asset is rejected; after that it returns its first result. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGenerate'] to see the possible values for this operation
+     *
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Shotstack\Client\Model\GenerationResponse|\Shotstack\Client\Model\GenerationResponse|\Shotstack\Client\Model\GenerationErrorResponse|\Shotstack\Client\Model\GenerationErrorResponse|\Shotstack\Client\Model\GenerationErrorResponse|\Shotstack\Client\Model\GenerationErrorResponse|\Shotstack\Client\Model\GenerationErrorResponse|\Shotstack\Client\Model\GenerationErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function postGenerateWithHttpInfo($generation_request, $idempotency_key = null, string $contentType = self::contentTypes['postGenerate'][0])
+    {
+        $request = $this->postGenerateRequest($generation_request, $idempotency_key, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Shotstack\Client\Model\GenerationResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Shotstack\Client\Model\GenerationResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\GenerationResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 202:
+                    if ('\Shotstack\Client\Model\GenerationResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Shotstack\Client\Model\GenerationResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\GenerationResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Shotstack\Client\Model\GenerationErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Shotstack\Client\Model\GenerationErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\GenerationErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 402:
+                    if ('\Shotstack\Client\Model\GenerationErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Shotstack\Client\Model\GenerationErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\GenerationErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Shotstack\Client\Model\GenerationErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Shotstack\Client\Model\GenerationErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\GenerationErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 409:
+                    if ('\Shotstack\Client\Model\GenerationErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Shotstack\Client\Model\GenerationErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\GenerationErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Shotstack\Client\Model\GenerationErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Shotstack\Client\Model\GenerationErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\GenerationErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 503:
+                    if ('\Shotstack\Client\Model\GenerationErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Shotstack\Client\Model\GenerationErrorResponse' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\GenerationErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Shotstack\Client\Model\GenerationResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Shotstack\Client\Model\GenerationResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 202:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Shotstack\Client\Model\GenerationResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Shotstack\Client\Model\GenerationErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 402:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Shotstack\Client\Model\GenerationErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Shotstack\Client\Model\GenerationErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Shotstack\Client\Model\GenerationErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Shotstack\Client\Model\GenerationErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Shotstack\Client\Model\GenerationErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation postGenerateAsync
+     *
+     * Generate Asset
+     *
+     * @param  \Shotstack\Client\Model\GenerationRequest $generation_request The asset to generate and, for models that generate to a duration, the length of the clip it fills. (required)
+     * @param  string $idempotency_key A key that makes this request its own generation. Retrying with the same key returns the job it first created instead of generating and billing again, and a new key generates afresh even when the asset matches an earlier one. Without a key, identical assets share one cached result. For 24 hours a key reused for a different asset is rejected; after that it returns its first result. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGenerate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postGenerateAsync($generation_request, $idempotency_key = null, string $contentType = self::contentTypes['postGenerate'][0])
+    {
+        return $this->postGenerateAsyncWithHttpInfo($generation_request, $idempotency_key, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation postGenerateAsyncWithHttpInfo
+     *
+     * Generate Asset
+     *
+     * @param  \Shotstack\Client\Model\GenerationRequest $generation_request The asset to generate and, for models that generate to a duration, the length of the clip it fills. (required)
+     * @param  string $idempotency_key A key that makes this request its own generation. Retrying with the same key returns the job it first created instead of generating and billing again, and a new key generates afresh even when the asset matches an earlier one. Without a key, identical assets share one cached result. For 24 hours a key reused for a different asset is rejected; after that it returns its first result. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGenerate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postGenerateAsyncWithHttpInfo($generation_request, $idempotency_key = null, string $contentType = self::contentTypes['postGenerate'][0])
+    {
+        $returnType = '\Shotstack\Client\Model\GenerationResponse';
+        $request = $this->postGenerateRequest($generation_request, $idempotency_key, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'postGenerate'
+     *
+     * @param  \Shotstack\Client\Model\GenerationRequest $generation_request The asset to generate and, for models that generate to a duration, the length of the clip it fills. (required)
+     * @param  string $idempotency_key A key that makes this request its own generation. Retrying with the same key returns the job it first created instead of generating and billing again, and a new key generates afresh even when the asset matches an earlier one. Without a key, identical assets share one cached result. For 24 hours a key reused for a different asset is rejected; after that it returns its first result. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGenerate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function postGenerateRequest($generation_request, $idempotency_key = null, string $contentType = self::contentTypes['postGenerate'][0])
+    {
+
+        // verify the required parameter 'generation_request' is set
+        if ($generation_request === null || (is_array($generation_request) && count($generation_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $generation_request when calling postGenerate'
+            );
+        }
+
+
+
+        $resourcePath = '/generate';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($generation_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($generation_request));
+            } else {
+                $httpBody = $generation_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-api-key');
+        if ($apiKey !== null) {
+            $headers['x-api-key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation postGenerateQuote
+     *
+     * Quote Generation
+     *
+     * @param  \Shotstack\Client\Model\GenerationRequest $generation_request generation_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGenerateQuote'] to see the possible values for this operation
+     *
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Shotstack\Client\Model\GenerationQuote
+     */
+    public function postGenerateQuote($generation_request, string $contentType = self::contentTypes['postGenerateQuote'][0])
+    {
+        list($response) = $this->postGenerateQuoteWithHttpInfo($generation_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation postGenerateQuoteWithHttpInfo
+     *
+     * Quote Generation
+     *
+     * @param  \Shotstack\Client\Model\GenerationRequest $generation_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGenerateQuote'] to see the possible values for this operation
+     *
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Shotstack\Client\Model\GenerationQuote, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function postGenerateQuoteWithHttpInfo($generation_request, string $contentType = self::contentTypes['postGenerateQuote'][0])
+    {
+        $request = $this->postGenerateQuoteRequest($generation_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Shotstack\Client\Model\GenerationQuote' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Shotstack\Client\Model\GenerationQuote' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\GenerationQuote', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Shotstack\Client\Model\GenerationQuote';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Shotstack\Client\Model\GenerationQuote',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation postGenerateQuoteAsync
+     *
+     * Quote Generation
+     *
+     * @param  \Shotstack\Client\Model\GenerationRequest $generation_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGenerateQuote'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postGenerateQuoteAsync($generation_request, string $contentType = self::contentTypes['postGenerateQuote'][0])
+    {
+        return $this->postGenerateQuoteAsyncWithHttpInfo($generation_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation postGenerateQuoteAsyncWithHttpInfo
+     *
+     * Quote Generation
+     *
+     * @param  \Shotstack\Client\Model\GenerationRequest $generation_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGenerateQuote'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postGenerateQuoteAsyncWithHttpInfo($generation_request, string $contentType = self::contentTypes['postGenerateQuote'][0])
+    {
+        $returnType = '\Shotstack\Client\Model\GenerationQuote';
+        $request = $this->postGenerateQuoteRequest($generation_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'postGenerateQuote'
+     *
+     * @param  \Shotstack\Client\Model\GenerationRequest $generation_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGenerateQuote'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function postGenerateQuoteRequest($generation_request, string $contentType = self::contentTypes['postGenerateQuote'][0])
+    {
+
+        // verify the required parameter 'generation_request' is set
+        if ($generation_request === null || (is_array($generation_request) && count($generation_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $generation_request when calling postGenerateQuote'
+            );
+        }
+
+
+        $resourcePath = '/generate/quote';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($generation_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($generation_request));
+            } else {
+                $httpBody = $generation_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-api-key');
+        if ($apiKey !== null) {
+            $headers['x-api-key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation postRender
      *
      * Render Asset
      *
-     * @param  \ShotstackClient\Model\Edit $edit The video, image or audio edit specified using JSON. (required)
+     * @param  \Shotstack\Client\Model\Edit $edit The video, image or audio edit specified using JSON. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postRender'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ShotstackClient\Model\QueuedResponse
+     * @return \Shotstack\Client\Model\QueuedResponse
      */
     public function postRender($edit, string $contentType = self::contentTypes['postRender'][0])
     {
@@ -1358,12 +3286,12 @@ class EditApi
      *
      * Render Asset
      *
-     * @param  \ShotstackClient\Model\Edit $edit The video, image or audio edit specified using JSON. (required)
+     * @param  \Shotstack\Client\Model\Edit $edit The video, image or audio edit specified using JSON. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postRender'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ShotstackClient\Model\QueuedResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Shotstack\Client\Model\QueuedResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function postRenderWithHttpInfo($edit, string $contentType = self::contentTypes['postRender'][0])
     {
@@ -1406,11 +3334,11 @@ class EditApi
 
             switch($statusCode) {
                 case 201:
-                    if ('\ShotstackClient\Model\QueuedResponse' === '\SplFileObject') {
+                    if ('\Shotstack\Client\Model\QueuedResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ShotstackClient\Model\QueuedResponse' !== 'string') {
+                        if ('\Shotstack\Client\Model\QueuedResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -1428,13 +3356,13 @@ class EditApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ShotstackClient\Model\QueuedResponse', []),
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\QueuedResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
             }
 
-            $returnType = '\ShotstackClient\Model\QueuedResponse';
+            $returnType = '\Shotstack\Client\Model\QueuedResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -1467,7 +3395,7 @@ class EditApi
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ShotstackClient\Model\QueuedResponse',
+                        '\Shotstack\Client\Model\QueuedResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1482,7 +3410,7 @@ class EditApi
      *
      * Render Asset
      *
-     * @param  \ShotstackClient\Model\Edit $edit The video, image or audio edit specified using JSON. (required)
+     * @param  \Shotstack\Client\Model\Edit $edit The video, image or audio edit specified using JSON. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postRender'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1503,7 +3431,7 @@ class EditApi
      *
      * Render Asset
      *
-     * @param  \ShotstackClient\Model\Edit $edit The video, image or audio edit specified using JSON. (required)
+     * @param  \Shotstack\Client\Model\Edit $edit The video, image or audio edit specified using JSON. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postRender'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1511,7 +3439,7 @@ class EditApi
      */
     public function postRenderAsyncWithHttpInfo($edit, string $contentType = self::contentTypes['postRender'][0])
     {
-        $returnType = '\ShotstackClient\Model\QueuedResponse';
+        $returnType = '\Shotstack\Client\Model\QueuedResponse';
         $request = $this->postRenderRequest($edit, $contentType);
 
         return $this->client
@@ -1553,7 +3481,7 @@ class EditApi
     /**
      * Create request for operation 'postRender'
      *
-     * @param  \ShotstackClient\Model\Edit $edit The video, image or audio edit specified using JSON. (required)
+     * @param  \Shotstack\Client\Model\Edit $edit The video, image or audio edit specified using JSON. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postRender'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1651,12 +3579,12 @@ class EditApi
      *
      * Create Template
      *
-     * @param  \ShotstackClient\Model\Template $template Create a template with a name and [Edit](#tocs_edit). (required)
+     * @param  \Shotstack\Client\Model\Template $template Create a template with a name and [Edit](#tocs_edit). (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTemplate'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ShotstackClient\Model\TemplateResponse
+     * @return \Shotstack\Client\Model\TemplateResponse
      */
     public function postTemplate($template, string $contentType = self::contentTypes['postTemplate'][0])
     {
@@ -1669,12 +3597,12 @@ class EditApi
      *
      * Create Template
      *
-     * @param  \ShotstackClient\Model\Template $template Create a template with a name and [Edit](#tocs_edit). (required)
+     * @param  \Shotstack\Client\Model\Template $template Create a template with a name and [Edit](#tocs_edit). (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTemplate'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ShotstackClient\Model\TemplateResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Shotstack\Client\Model\TemplateResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function postTemplateWithHttpInfo($template, string $contentType = self::contentTypes['postTemplate'][0])
     {
@@ -1717,11 +3645,11 @@ class EditApi
 
             switch($statusCode) {
                 case 201:
-                    if ('\ShotstackClient\Model\TemplateResponse' === '\SplFileObject') {
+                    if ('\Shotstack\Client\Model\TemplateResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ShotstackClient\Model\TemplateResponse' !== 'string') {
+                        if ('\Shotstack\Client\Model\TemplateResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -1739,13 +3667,13 @@ class EditApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ShotstackClient\Model\TemplateResponse', []),
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\TemplateResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
             }
 
-            $returnType = '\ShotstackClient\Model\TemplateResponse';
+            $returnType = '\Shotstack\Client\Model\TemplateResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -1778,7 +3706,7 @@ class EditApi
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ShotstackClient\Model\TemplateResponse',
+                        '\Shotstack\Client\Model\TemplateResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1793,7 +3721,7 @@ class EditApi
      *
      * Create Template
      *
-     * @param  \ShotstackClient\Model\Template $template Create a template with a name and [Edit](#tocs_edit). (required)
+     * @param  \Shotstack\Client\Model\Template $template Create a template with a name and [Edit](#tocs_edit). (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTemplate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1814,7 +3742,7 @@ class EditApi
      *
      * Create Template
      *
-     * @param  \ShotstackClient\Model\Template $template Create a template with a name and [Edit](#tocs_edit). (required)
+     * @param  \Shotstack\Client\Model\Template $template Create a template with a name and [Edit](#tocs_edit). (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTemplate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1822,7 +3750,7 @@ class EditApi
      */
     public function postTemplateAsyncWithHttpInfo($template, string $contentType = self::contentTypes['postTemplate'][0])
     {
-        $returnType = '\ShotstackClient\Model\TemplateResponse';
+        $returnType = '\Shotstack\Client\Model\TemplateResponse';
         $request = $this->postTemplateRequest($template, $contentType);
 
         return $this->client
@@ -1864,7 +3792,7 @@ class EditApi
     /**
      * Create request for operation 'postTemplate'
      *
-     * @param  \ShotstackClient\Model\Template $template Create a template with a name and [Edit](#tocs_edit). (required)
+     * @param  \Shotstack\Client\Model\Template $template Create a template with a name and [Edit](#tocs_edit). (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTemplate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1962,12 +3890,12 @@ class EditApi
      *
      * Render Template
      *
-     * @param  \ShotstackClient\Model\TemplateRender $template_render Render a template by template id. (required)
+     * @param  \Shotstack\Client\Model\TemplateRender $template_render Render a template by template id. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTemplateRender'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ShotstackClient\Model\QueuedResponse
+     * @return \Shotstack\Client\Model\QueuedResponse
      */
     public function postTemplateRender($template_render, string $contentType = self::contentTypes['postTemplateRender'][0])
     {
@@ -1980,12 +3908,12 @@ class EditApi
      *
      * Render Template
      *
-     * @param  \ShotstackClient\Model\TemplateRender $template_render Render a template by template id. (required)
+     * @param  \Shotstack\Client\Model\TemplateRender $template_render Render a template by template id. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTemplateRender'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ShotstackClient\Model\QueuedResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Shotstack\Client\Model\QueuedResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function postTemplateRenderWithHttpInfo($template_render, string $contentType = self::contentTypes['postTemplateRender'][0])
     {
@@ -2028,11 +3956,11 @@ class EditApi
 
             switch($statusCode) {
                 case 201:
-                    if ('\ShotstackClient\Model\QueuedResponse' === '\SplFileObject') {
+                    if ('\Shotstack\Client\Model\QueuedResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ShotstackClient\Model\QueuedResponse' !== 'string') {
+                        if ('\Shotstack\Client\Model\QueuedResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -2050,13 +3978,13 @@ class EditApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ShotstackClient\Model\QueuedResponse', []),
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\QueuedResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
             }
 
-            $returnType = '\ShotstackClient\Model\QueuedResponse';
+            $returnType = '\Shotstack\Client\Model\QueuedResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -2089,7 +4017,7 @@ class EditApi
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ShotstackClient\Model\QueuedResponse',
+                        '\Shotstack\Client\Model\QueuedResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2104,7 +4032,7 @@ class EditApi
      *
      * Render Template
      *
-     * @param  \ShotstackClient\Model\TemplateRender $template_render Render a template by template id. (required)
+     * @param  \Shotstack\Client\Model\TemplateRender $template_render Render a template by template id. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTemplateRender'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2125,7 +4053,7 @@ class EditApi
      *
      * Render Template
      *
-     * @param  \ShotstackClient\Model\TemplateRender $template_render Render a template by template id. (required)
+     * @param  \Shotstack\Client\Model\TemplateRender $template_render Render a template by template id. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTemplateRender'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2133,7 +4061,7 @@ class EditApi
      */
     public function postTemplateRenderAsyncWithHttpInfo($template_render, string $contentType = self::contentTypes['postTemplateRender'][0])
     {
-        $returnType = '\ShotstackClient\Model\QueuedResponse';
+        $returnType = '\Shotstack\Client\Model\QueuedResponse';
         $request = $this->postTemplateRenderRequest($template_render, $contentType);
 
         return $this->client
@@ -2175,7 +4103,7 @@ class EditApi
     /**
      * Create request for operation 'postTemplateRender'
      *
-     * @param  \ShotstackClient\Model\TemplateRender $template_render Render a template by template id. (required)
+     * @param  \Shotstack\Client\Model\TemplateRender $template_render Render a template by template id. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTemplateRender'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2276,9 +4204,9 @@ class EditApi
      * @param  string $url The URL of the media to inspect, must be **URL encoded**. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['probe'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ShotstackClient\Model\ProbeResponse
+     * @return \Shotstack\Client\Model\ProbeResponse
      */
     public function probe($url, string $contentType = self::contentTypes['probe'][0])
     {
@@ -2294,9 +4222,9 @@ class EditApi
      * @param  string $url The URL of the media to inspect, must be **URL encoded**. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['probe'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ShotstackClient\Model\ProbeResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Shotstack\Client\Model\ProbeResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function probeWithHttpInfo($url, string $contentType = self::contentTypes['probe'][0])
     {
@@ -2339,11 +4267,11 @@ class EditApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\ShotstackClient\Model\ProbeResponse' === '\SplFileObject') {
+                    if ('\Shotstack\Client\Model\ProbeResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ShotstackClient\Model\ProbeResponse' !== 'string') {
+                        if ('\Shotstack\Client\Model\ProbeResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -2361,13 +4289,13 @@ class EditApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ShotstackClient\Model\ProbeResponse', []),
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\ProbeResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
             }
 
-            $returnType = '\ShotstackClient\Model\ProbeResponse';
+            $returnType = '\Shotstack\Client\Model\ProbeResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -2400,7 +4328,7 @@ class EditApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ShotstackClient\Model\ProbeResponse',
+                        '\Shotstack\Client\Model\ProbeResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2444,7 +4372,7 @@ class EditApi
      */
     public function probeAsyncWithHttpInfo($url, string $contentType = self::contentTypes['probe'][0])
     {
-        $returnType = '\ShotstackClient\Model\ProbeResponse';
+        $returnType = '\Shotstack\Client\Model\ProbeResponse';
         $request = $this->probeRequest($url, $contentType);
 
         return $this->client
@@ -2586,12 +4514,12 @@ class EditApi
      * Update Template
      *
      * @param  string $id The id of the template in UUID format (required)
-     * @param  \ShotstackClient\Model\Template $template Update an individual templates name and [Edit](#tocs_edit). Both template name and template must be provided. If the template parameter is omitted a blank template will be saved. (required)
+     * @param  \Shotstack\Client\Model\Template $template Update an individual templates name and [Edit](#tocs_edit). Both template name and template must be provided. If the template parameter is omitted a blank template will be saved. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putTemplate'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ShotstackClient\Model\TemplateResponse
+     * @return \Shotstack\Client\Model\TemplateResponse
      */
     public function putTemplate($id, $template, string $contentType = self::contentTypes['putTemplate'][0])
     {
@@ -2605,12 +4533,12 @@ class EditApi
      * Update Template
      *
      * @param  string $id The id of the template in UUID format (required)
-     * @param  \ShotstackClient\Model\Template $template Update an individual templates name and [Edit](#tocs_edit). Both template name and template must be provided. If the template parameter is omitted a blank template will be saved. (required)
+     * @param  \Shotstack\Client\Model\Template $template Update an individual templates name and [Edit](#tocs_edit). Both template name and template must be provided. If the template parameter is omitted a blank template will be saved. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putTemplate'] to see the possible values for this operation
      *
-     * @throws \ShotstackClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Shotstack\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ShotstackClient\Model\TemplateResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Shotstack\Client\Model\TemplateResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function putTemplateWithHttpInfo($id, $template, string $contentType = self::contentTypes['putTemplate'][0])
     {
@@ -2653,11 +4581,11 @@ class EditApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\ShotstackClient\Model\TemplateResponse' === '\SplFileObject') {
+                    if ('\Shotstack\Client\Model\TemplateResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\ShotstackClient\Model\TemplateResponse' !== 'string') {
+                        if ('\Shotstack\Client\Model\TemplateResponse' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -2675,13 +4603,13 @@ class EditApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\ShotstackClient\Model\TemplateResponse', []),
+                        ObjectSerializer::deserialize($content, '\Shotstack\Client\Model\TemplateResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
             }
 
-            $returnType = '\ShotstackClient\Model\TemplateResponse';
+            $returnType = '\Shotstack\Client\Model\TemplateResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -2714,7 +4642,7 @@ class EditApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\ShotstackClient\Model\TemplateResponse',
+                        '\Shotstack\Client\Model\TemplateResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2730,7 +4658,7 @@ class EditApi
      * Update Template
      *
      * @param  string $id The id of the template in UUID format (required)
-     * @param  \ShotstackClient\Model\Template $template Update an individual templates name and [Edit](#tocs_edit). Both template name and template must be provided. If the template parameter is omitted a blank template will be saved. (required)
+     * @param  \Shotstack\Client\Model\Template $template Update an individual templates name and [Edit](#tocs_edit). Both template name and template must be provided. If the template parameter is omitted a blank template will be saved. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putTemplate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2752,7 +4680,7 @@ class EditApi
      * Update Template
      *
      * @param  string $id The id of the template in UUID format (required)
-     * @param  \ShotstackClient\Model\Template $template Update an individual templates name and [Edit](#tocs_edit). Both template name and template must be provided. If the template parameter is omitted a blank template will be saved. (required)
+     * @param  \Shotstack\Client\Model\Template $template Update an individual templates name and [Edit](#tocs_edit). Both template name and template must be provided. If the template parameter is omitted a blank template will be saved. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putTemplate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2760,7 +4688,7 @@ class EditApi
      */
     public function putTemplateAsyncWithHttpInfo($id, $template, string $contentType = self::contentTypes['putTemplate'][0])
     {
-        $returnType = '\ShotstackClient\Model\TemplateResponse';
+        $returnType = '\Shotstack\Client\Model\TemplateResponse';
         $request = $this->putTemplateRequest($id, $template, $contentType);
 
         return $this->client
@@ -2803,7 +4731,7 @@ class EditApi
      * Create request for operation 'putTemplate'
      *
      * @param  string $id The id of the template in UUID format (required)
-     * @param  \ShotstackClient\Model\Template $template Update an individual templates name and [Edit](#tocs_edit). Both template name and template must be provided. If the template parameter is omitted a blank template will be saved. (required)
+     * @param  \Shotstack\Client\Model\Template $template Update an individual templates name and [Edit](#tocs_edit). Both template name and template must be provided. If the template parameter is omitted a blank template will be saved. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putTemplate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * SkewTransformation Class Doc Comment
  *
  * @category Class
  * @description Skew a clip so its edges are sheared at an angle. Use values between -100 and 100. Values over 3 or under -3 will skew the clip almost flat.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -58,8 +58,8 @@ class SkewTransformation implements ModelInterface, ArrayAccess, \JsonSerializab
       * @var string[]
       */
     protected static $openAPITypes = [
-        'x' => '\ShotstackClient\Model\SkewTransformationX',
-        'y' => '\ShotstackClient\Model\SkewTransformationY'
+        'x' => '\Shotstack\Client\Model\SkewTransformationX',
+        'y' => '\Shotstack\Client\Model\SkewTransformationY'
     ];
 
     /**
@@ -300,7 +300,7 @@ class SkewTransformation implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets x
      *
-     * @return \ShotstackClient\Model\SkewTransformationX|null
+     * @return \Shotstack\Client\Model\SkewTransformationX|null
      */
     public function getX()
     {
@@ -310,7 +310,7 @@ class SkewTransformation implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets x
      *
-     * @param \ShotstackClient\Model\SkewTransformationX|null $x x
+     * @param \Shotstack\Client\Model\SkewTransformationX|null $x x
      *
      * @return self
      */
@@ -327,7 +327,7 @@ class SkewTransformation implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets y
      *
-     * @return \ShotstackClient\Model\SkewTransformationY|null
+     * @return \Shotstack\Client\Model\SkewTransformationY|null
      */
     public function getY()
     {
@@ -337,7 +337,7 @@ class SkewTransformation implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets y
      *
-     * @param \ShotstackClient\Model\SkewTransformationY|null $y y
+     * @param \Shotstack\Client\Model\SkewTransformationY|null $y y
      *
      * @return self
      */

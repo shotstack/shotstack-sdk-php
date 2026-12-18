@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * TextToSpeechAsset Class Doc Comment
  *
  * @category Class
- * @description The TextToSpeechAsset lets you generate a voice over from text using a text-to-speech service. The generated audio can be trimmed, faded and have its volume and speed adjusted using the same properties available on the AudioAsset.
- * @package  ShotstackClient
+ * @description **Notice: TextToSpeechAsset is deprecated. Use [AudioAsset](#tocs_audioasset) with &#x60;prompt&#x60; (the spoken text) and &#x60;voice&#x60; instead.** This type continues to function and is internally rewritten to AudioAsset; no behaviour change for existing integrations.  The TextToSpeechAsset lets you generate a voice over from text using a text-to-speech service. The generated audio can be trimmed, faded and have its volume and speed adjusted using the same properties available on the AudioAsset.
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -64,7 +64,7 @@ class TextToSpeechAsset implements ModelInterface, ArrayAccess, \JsonSerializabl
         'language' => 'string',
         'newscaster' => 'bool',
         'trim' => 'float',
-        'volume' => '\ShotstackClient\Model\AudioAssetVolume',
+        'volume' => '\Shotstack\Client\Model\AudioAssetVolume',
         'speed' => 'float',
         'effect' => 'string'
     ];
@@ -588,7 +588,7 @@ class TextToSpeechAsset implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets volume
      *
-     * @return \ShotstackClient\Model\AudioAssetVolume|null
+     * @return \Shotstack\Client\Model\AudioAssetVolume|null
      */
     public function getVolume()
     {
@@ -598,7 +598,7 @@ class TextToSpeechAsset implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets volume
      *
-     * @param \ShotstackClient\Model\AudioAssetVolume|null $volume volume
+     * @param \Shotstack\Client\Model\AudioAssetVolume|null $volume volume
      *
      * @return self
      */

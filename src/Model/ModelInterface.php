@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient\Model
+ * @package  Shotstack\Client\Model
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,12 +26,12 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 /**
  * Interface abstracting model access.
  *
- * @package ShotstackClient\Model
+ * @package Shotstack\Client\Model
  * @author  OpenAPI Generator team
  */
 interface ModelInterface

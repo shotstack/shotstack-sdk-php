@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,16 +26,16 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient;
+namespace Shotstack\Client;
 
 use GuzzleHttp\Psr7\Utils;
-use ShotstackClient\Model\ModelInterface;
+use Shotstack\Client\Model\ModelInterface;
 
 /**
  * ObjectSerializer Class Doc Comment
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -504,6 +504,11 @@ class ObjectSerializer
             }
             return $data;
         } else {
+            // A union of scalars, such as a clip's start or length, generates a model with no properties.
+            if (is_scalar($data) && empty($class::openAPITypes())) {
+                return $data;
+            }
+
             $data = is_string($data) ? json_decode($data) : $data;
 
             if (is_array($data)) {
@@ -513,7 +518,7 @@ class ObjectSerializer
             // If a discriminator is defined and points to a valid subclass, use it.
             $discriminator = $class::DISCRIMINATOR;
             if (!empty($discriminator) && isset($data->{$discriminator}) && is_string($data->{$discriminator})) {
-                $subclass = '\ShotstackClient\Model\\' . $data->{$discriminator};
+                $subclass = '\Shotstack\Client\Model\\' . $data->{$discriminator};
                 if (is_subclass_of($subclass, $class)) {
                     $class = $subclass;
                 }

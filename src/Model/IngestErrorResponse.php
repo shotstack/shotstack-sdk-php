@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * IngestErrorResponse Class Doc Comment
  *
  * @category Class
  * @description Error response data for validation and other errors returned by the Ingest API.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -58,7 +58,7 @@ class IngestErrorResponse implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var string[]
       */
     protected static $openAPITypes = [
-        'errors' => '\ShotstackClient\Model\IngestErrorResponseData[]'
+        'errors' => '\Shotstack\Client\Model\IngestErrorResponseData[]'
     ];
 
     /**
@@ -296,7 +296,7 @@ class IngestErrorResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets errors
      *
-     * @return \ShotstackClient\Model\IngestErrorResponseData[]
+     * @return \Shotstack\Client\Model\IngestErrorResponseData[]
      */
     public function getErrors()
     {
@@ -306,7 +306,7 @@ class IngestErrorResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets errors
      *
-     * @param \ShotstackClient\Model\IngestErrorResponseData[] $errors An array of errors.
+     * @param \Shotstack\Client\Model\IngestErrorResponseData[] $errors An array of errors.
      *
      * @return self
      */
