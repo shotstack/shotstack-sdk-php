@@ -1,0 +1,45 @@
+name: Publish
+
+# A regeneration that lands on main changes .oas-version. Run by hand to retry a failed publish.
+on:
+  push:
+    branches: [main]
+    paths: ['.oas-version']
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout OAS repo
+        uses: actions/checkout@v4
+        with:
+          repository: shotstack/oas-api-definition
+          path: _oas
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer
+
+      # Also fails when composer.json sets a version: Packagist reads it from the tag.
+      - name: Check the package installs and works
+        run: bash _oas/scripts/sdk/smoke-test.sh php .
+
+      # Packagist picks up the release tag.
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="$(cat .oas-version)"
+          gh release view "v${V}" >/dev/null 2>&1 ||
+            gh release create "v${V}" --target "${GITHUB_SHA}" --notes "Generated from @shotstack/schemas v${V}"
