@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * ClipScale Class Doc Comment
  *
  * @category Class
  * @description Scale the asset to a fraction of the viewport size - i.e. setting the scale to 0.5 will scale asset to half the size of the viewport. This is useful for picture-in-picture video and scaling images such as logos and watermarks. Use a number or an array of [Tween](./#tocs_tween) objects to create a custom animation.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>

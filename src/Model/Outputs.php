@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * Outputs Class Doc Comment
  *
  * @category Class
  * @description The output renditions and transformations that should be generated from the source file.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -58,8 +58,8 @@ class Outputs implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'renditions' => '\ShotstackClient\Model\Rendition[]',
-        'transcription' => '\ShotstackClient\Model\Transcription'
+        'renditions' => '\Shotstack\Client\Model\Rendition[]',
+        'transcription' => '\Shotstack\Client\Model\Transcription'
     ];
 
     /**
@@ -300,7 +300,7 @@ class Outputs implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets renditions
      *
-     * @return \ShotstackClient\Model\Rendition[]|null
+     * @return \Shotstack\Client\Model\Rendition[]|null
      */
     public function getRenditions()
     {
@@ -310,7 +310,7 @@ class Outputs implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets renditions
      *
-     * @param \ShotstackClient\Model\Rendition[]|null $renditions The output renditions and transformations that should be generated from the source file.
+     * @param \Shotstack\Client\Model\Rendition[]|null $renditions The output renditions and transformations that should be generated from the source file.
      *
      * @return self
      */
@@ -327,7 +327,7 @@ class Outputs implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets transcription
      *
-     * @return \ShotstackClient\Model\Transcription|null
+     * @return \Shotstack\Client\Model\Transcription|null
      */
     public function getTranscription()
     {
@@ -337,7 +337,7 @@ class Outputs implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets transcription
      *
-     * @param \ShotstackClient\Model\Transcription|null $transcription transcription
+     * @param \Shotstack\Client\Model\Transcription|null $transcription transcription
      *
      * @return self
      */

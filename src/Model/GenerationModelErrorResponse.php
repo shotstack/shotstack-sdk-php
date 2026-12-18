@@ -1,11 +1,11 @@
 <?php
 /**
- * RichTextAssetPaddingOneOf
+ * GenerationModelErrorResponse
  *
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,22 +26,22 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
- * RichTextAssetPaddingOneOf Class Doc Comment
+ * GenerationModelErrorResponse Class Doc Comment
  *
  * @category Class
- * @description Padding properties for individual sides of the text bounding box.
- * @package  ShotstackClient
+ * @description Why a generation model could not be returned.
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class RichTextAssetPaddingOneOf implements ModelInterface, ArrayAccess, \JsonSerializable
+class GenerationModelErrorResponse implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class RichTextAssetPaddingOneOf implements ModelInterface, ArrayAccess, \JsonSer
       *
       * @var string
       */
-    protected static $openAPIModelName = 'RichTextAsset_padding_oneOf';
+    protected static $openAPIModelName = 'GenerationModelErrorResponse';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -58,10 +58,7 @@ class RichTextAssetPaddingOneOf implements ModelInterface, ArrayAccess, \JsonSer
       * @var string[]
       */
     protected static $openAPITypes = [
-        'top' => 'float',
-        'right' => 'float',
-        'bottom' => 'float',
-        'left' => 'float'
+        'error' => '\Shotstack\Client\Model\GenerationModelErrorResponseError'
     ];
 
     /**
@@ -72,10 +69,7 @@ class RichTextAssetPaddingOneOf implements ModelInterface, ArrayAccess, \JsonSer
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'top' => null,
-        'right' => null,
-        'bottom' => null,
-        'left' => null
+        'error' => null
     ];
 
     /**
@@ -84,10 +78,7 @@ class RichTextAssetPaddingOneOf implements ModelInterface, ArrayAccess, \JsonSer
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'top' => false,
-        'right' => false,
-        'bottom' => false,
-        'left' => false
+        'error' => false
     ];
 
     /**
@@ -176,10 +167,7 @@ class RichTextAssetPaddingOneOf implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $attributeMap = [
-        'top' => 'top',
-        'right' => 'right',
-        'bottom' => 'bottom',
-        'left' => 'left'
+        'error' => 'error'
     ];
 
     /**
@@ -188,10 +176,7 @@ class RichTextAssetPaddingOneOf implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $setters = [
-        'top' => 'setTop',
-        'right' => 'setRight',
-        'bottom' => 'setBottom',
-        'left' => 'setLeft'
+        'error' => 'setError'
     ];
 
     /**
@@ -200,10 +185,7 @@ class RichTextAssetPaddingOneOf implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $getters = [
-        'top' => 'getTop',
-        'right' => 'getRight',
-        'bottom' => 'getBottom',
-        'left' => 'getLeft'
+        'error' => 'getError'
     ];
 
     /**
@@ -263,10 +245,7 @@ class RichTextAssetPaddingOneOf implements ModelInterface, ArrayAccess, \JsonSer
      */
     public function __construct(array $data = null)
     {
-        $this->setIfExists('top', $data ?? [], 0);
-        $this->setIfExists('right', $data ?? [], 0);
-        $this->setIfExists('bottom', $data ?? [], 0);
-        $this->setIfExists('left', $data ?? [], 0);
+        $this->setIfExists('error', $data ?? [], null);
     }
 
     /**
@@ -296,22 +275,9 @@ class RichTextAssetPaddingOneOf implements ModelInterface, ArrayAccess, \JsonSer
     {
         $invalidProperties = [];
 
-        if (!is_null($this->container['top']) && ($this->container['top'] < 0)) {
-            $invalidProperties[] = "invalid value for 'top', must be bigger than or equal to 0.";
+        if ($this->container['error'] === null) {
+            $invalidProperties[] = "'error' can't be null";
         }
-
-        if (!is_null($this->container['right']) && ($this->container['right'] < 0)) {
-            $invalidProperties[] = "invalid value for 'right', must be bigger than or equal to 0.";
-        }
-
-        if (!is_null($this->container['bottom']) && ($this->container['bottom'] < 0)) {
-            $invalidProperties[] = "invalid value for 'bottom', must be bigger than or equal to 0.";
-        }
-
-        if (!is_null($this->container['left']) && ($this->container['left'] < 0)) {
-            $invalidProperties[] = "invalid value for 'left', must be bigger than or equal to 0.";
-        }
-
         return $invalidProperties;
     }
 
@@ -328,129 +294,28 @@ class RichTextAssetPaddingOneOf implements ModelInterface, ArrayAccess, \JsonSer
 
 
     /**
-     * Gets top
+     * Gets error
      *
-     * @return float|null
+     * @return \Shotstack\Client\Model\GenerationModelErrorResponseError
      */
-    public function getTop()
+    public function getError()
     {
-        return $this->container['top'];
+        return $this->container['error'];
     }
 
     /**
-     * Sets top
+     * Sets error
      *
-     * @param float|null $top Top padding in pixels.
+     * @param \Shotstack\Client\Model\GenerationModelErrorResponseError $error error
      *
      * @return self
      */
-    public function setTop($top)
+    public function setError($error)
     {
-        if (is_null($top)) {
-            throw new \InvalidArgumentException('non-nullable top cannot be null');
+        if (is_null($error)) {
+            throw new \InvalidArgumentException('non-nullable error cannot be null');
         }
-
-        if (($top < 0)) {
-            throw new \InvalidArgumentException('invalid value for $top when calling RichTextAssetPaddingOneOf., must be bigger than or equal to 0.');
-        }
-
-        $this->container['top'] = $top;
-
-        return $this;
-    }
-
-    /**
-     * Gets right
-     *
-     * @return float|null
-     */
-    public function getRight()
-    {
-        return $this->container['right'];
-    }
-
-    /**
-     * Sets right
-     *
-     * @param float|null $right Right padding in pixels.
-     *
-     * @return self
-     */
-    public function setRight($right)
-    {
-        if (is_null($right)) {
-            throw new \InvalidArgumentException('non-nullable right cannot be null');
-        }
-
-        if (($right < 0)) {
-            throw new \InvalidArgumentException('invalid value for $right when calling RichTextAssetPaddingOneOf., must be bigger than or equal to 0.');
-        }
-
-        $this->container['right'] = $right;
-
-        return $this;
-    }
-
-    /**
-     * Gets bottom
-     *
-     * @return float|null
-     */
-    public function getBottom()
-    {
-        return $this->container['bottom'];
-    }
-
-    /**
-     * Sets bottom
-     *
-     * @param float|null $bottom Bottom padding in pixels.
-     *
-     * @return self
-     */
-    public function setBottom($bottom)
-    {
-        if (is_null($bottom)) {
-            throw new \InvalidArgumentException('non-nullable bottom cannot be null');
-        }
-
-        if (($bottom < 0)) {
-            throw new \InvalidArgumentException('invalid value for $bottom when calling RichTextAssetPaddingOneOf., must be bigger than or equal to 0.');
-        }
-
-        $this->container['bottom'] = $bottom;
-
-        return $this;
-    }
-
-    /**
-     * Gets left
-     *
-     * @return float|null
-     */
-    public function getLeft()
-    {
-        return $this->container['left'];
-    }
-
-    /**
-     * Sets left
-     *
-     * @param float|null $left Left padding in pixels.
-     *
-     * @return self
-     */
-    public function setLeft($left)
-    {
-        if (is_null($left)) {
-            throw new \InvalidArgumentException('non-nullable left cannot be null');
-        }
-
-        if (($left < 0)) {
-            throw new \InvalidArgumentException('invalid value for $left when calling RichTextAssetPaddingOneOf., must be bigger than or equal to 0.');
-        }
-
-        $this->container['left'] = $left;
+        $this->container['error'] = $error;
 
         return $this;
     }

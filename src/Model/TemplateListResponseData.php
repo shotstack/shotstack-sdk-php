@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * TemplateListResponseData Class Doc Comment
  *
  * @category Class
  * @description The response data returned with the [TemplateListResponse](#tocs_templatelistresponse).
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -59,7 +59,7 @@ class TemplateListResponseData implements ModelInterface, ArrayAccess, \JsonSeri
       */
     protected static $openAPITypes = [
         'owner' => 'string',
-        'templates' => '\ShotstackClient\Model\TemplateListResponseItem[]'
+        'templates' => '\Shotstack\Client\Model\TemplateListResponseItem[]'
     ];
 
     /**
@@ -333,7 +333,7 @@ class TemplateListResponseData implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets templates
      *
-     * @return \ShotstackClient\Model\TemplateListResponseItem[]
+     * @return \Shotstack\Client\Model\TemplateListResponseItem[]
      */
     public function getTemplates()
     {
@@ -343,7 +343,7 @@ class TemplateListResponseData implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets templates
      *
-     * @param \ShotstackClient\Model\TemplateListResponseItem[] $templates The list of templates.
+     * @param \Shotstack\Client\Model\TemplateListResponseItem[] $templates The list of templates.
      *
      * @return self
      */

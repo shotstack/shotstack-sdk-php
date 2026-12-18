@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * ShapeAsset Class Doc Comment
  *
  * @category Class
  * @description The ShapeAsset is used to add shapes to a video. The shape can be styled with a fill and a stroke. You can manipulate properties such as rotation to create dynamic effects like a diamond shape or stripes.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -62,11 +62,11 @@ class ShapeAsset implements ModelInterface, ArrayAccess, \JsonSerializable
         'shape' => 'string',
         'width' => 'int',
         'height' => 'int',
-        'fill' => '\ShotstackClient\Model\ShapeAssetFill',
-        'stroke' => '\ShotstackClient\Model\ShapeAssetStroke',
-        'rectangle' => '\ShotstackClient\Model\ShapeAssetRectangle',
-        'circle' => '\ShotstackClient\Model\ShapeAssetCircle',
-        'line' => '\ShotstackClient\Model\ShapeAssetLine'
+        'fill' => '\Shotstack\Client\Model\ShapeAssetFill',
+        'stroke' => '\Shotstack\Client\Model\ShapeAssetStroke',
+        'rectangle' => '\Shotstack\Client\Model\ShapeAssetRectangle',
+        'circle' => '\Shotstack\Client\Model\ShapeAssetCircle',
+        'line' => '\Shotstack\Client\Model\ShapeAssetLine'
     ];
 
     /**
@@ -531,7 +531,7 @@ class ShapeAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets fill
      *
-     * @return \ShotstackClient\Model\ShapeAssetFill|null
+     * @return \Shotstack\Client\Model\ShapeAssetFill|null
      */
     public function getFill()
     {
@@ -541,7 +541,7 @@ class ShapeAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets fill
      *
-     * @param \ShotstackClient\Model\ShapeAssetFill|null $fill fill
+     * @param \Shotstack\Client\Model\ShapeAssetFill|null $fill fill
      *
      * @return self
      */
@@ -558,7 +558,7 @@ class ShapeAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets stroke
      *
-     * @return \ShotstackClient\Model\ShapeAssetStroke|null
+     * @return \Shotstack\Client\Model\ShapeAssetStroke|null
      */
     public function getStroke()
     {
@@ -568,7 +568,7 @@ class ShapeAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets stroke
      *
-     * @param \ShotstackClient\Model\ShapeAssetStroke|null $stroke stroke
+     * @param \Shotstack\Client\Model\ShapeAssetStroke|null $stroke stroke
      *
      * @return self
      */
@@ -585,7 +585,7 @@ class ShapeAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets rectangle
      *
-     * @return \ShotstackClient\Model\ShapeAssetRectangle|null
+     * @return \Shotstack\Client\Model\ShapeAssetRectangle|null
      */
     public function getRectangle()
     {
@@ -595,7 +595,7 @@ class ShapeAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets rectangle
      *
-     * @param \ShotstackClient\Model\ShapeAssetRectangle|null $rectangle rectangle
+     * @param \Shotstack\Client\Model\ShapeAssetRectangle|null $rectangle rectangle
      *
      * @return self
      */
@@ -612,7 +612,7 @@ class ShapeAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets circle
      *
-     * @return \ShotstackClient\Model\ShapeAssetCircle|null
+     * @return \Shotstack\Client\Model\ShapeAssetCircle|null
      */
     public function getCircle()
     {
@@ -622,7 +622,7 @@ class ShapeAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets circle
      *
-     * @param \ShotstackClient\Model\ShapeAssetCircle|null $circle circle
+     * @param \Shotstack\Client\Model\ShapeAssetCircle|null $circle circle
      *
      * @return self
      */
@@ -639,7 +639,7 @@ class ShapeAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets line
      *
-     * @return \ShotstackClient\Model\ShapeAssetLine|null
+     * @return \Shotstack\Client\Model\ShapeAssetLine|null
      */
     public function getLine()
     {
@@ -649,7 +649,7 @@ class ShapeAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets line
      *
-     * @param \ShotstackClient\Model\ShapeAssetLine|null $line line
+     * @param \Shotstack\Client\Model\ShapeAssetLine|null $line line
      *
      * @return self
      */

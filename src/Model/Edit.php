@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * Edit Class Doc Comment
  *
  * @category Class
  * @description An edit defines the arrangement of a video on a timeline, an audio edit or an image design and the output format. Video assets are automatically preprocessed to fix common compatibility issues before rendering. You can control preprocessing behavior using the &#x60;transcode&#x60; flag on video assets.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -58,9 +58,9 @@ class Edit implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'timeline' => '\ShotstackClient\Model\Timeline',
-        'output' => '\ShotstackClient\Model\Output',
-        'merge' => '\ShotstackClient\Model\MergeField[]',
+        'timeline' => '\Shotstack\Client\Model\Timeline',
+        'output' => '\Shotstack\Client\Model\Output',
+        'merge' => '\Shotstack\Client\Model\MergeField[]',
         'callback' => 'string',
         'disk' => 'string',
         'instance' => 'string'
@@ -384,7 +384,7 @@ class Edit implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets timeline
      *
-     * @return \ShotstackClient\Model\Timeline
+     * @return \Shotstack\Client\Model\Timeline
      */
     public function getTimeline()
     {
@@ -394,7 +394,7 @@ class Edit implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets timeline
      *
-     * @param \ShotstackClient\Model\Timeline $timeline timeline
+     * @param \Shotstack\Client\Model\Timeline $timeline timeline
      *
      * @return self
      */
@@ -411,7 +411,7 @@ class Edit implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets output
      *
-     * @return \ShotstackClient\Model\Output
+     * @return \Shotstack\Client\Model\Output
      */
     public function getOutput()
     {
@@ -421,7 +421,7 @@ class Edit implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets output
      *
-     * @param \ShotstackClient\Model\Output $output output
+     * @param \Shotstack\Client\Model\Output $output output
      *
      * @return self
      */
@@ -438,7 +438,7 @@ class Edit implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets merge
      *
-     * @return \ShotstackClient\Model\MergeField[]|null
+     * @return \Shotstack\Client\Model\MergeField[]|null
      */
     public function getMerge()
     {
@@ -448,7 +448,7 @@ class Edit implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets merge
      *
-     * @param \ShotstackClient\Model\MergeField[]|null $merge An array of key/value pairs that provides an easy way to create templates with placeholders. The placeholders can be used to find and replace keys with values. For example you can search for the placeholder `{{NAME}}` and replace it with the value `Jane`.
+     * @param \Shotstack\Client\Model\MergeField[]|null $merge An array of key/value pairs that provides an easy way to create templates with placeholders. The placeholders can be used to find and replace keys with values. For example you can search for the placeholder `{{NAME}}` and replace it with the value `Jane`.
      *
      * @return self
      */
@@ -503,7 +503,7 @@ class Edit implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets disk
      *
-     * @param string|null $disk **Notice: This option is now deprecated and will be removed. Disk types are handled automatically. Setting a disk type has no effect.**  The disk type to use for storing footage and assets for each render. See [disk types](https://shotstack.io/docs/guide/architecting-an-application/disk-types/) for more details. <ul>   <li>`local` - optimized for high speed rendering with up to 512MB storage</li>   <li>`mount` - optimized for larger file sizes and longer videos with 5GB for source footage and 512MB for output render</li> </ul>
+     * @param string|null $disk **Notice: This option is now deprecated and will be removed. Disk types are handled automatically. Setting a disk type has no effect.**  The disk type to use for storing footage and assets for each render. <ul>   <li>`local` - optimized for high speed rendering with up to 512MB storage</li>   <li>`mount` - optimized for larger file sizes and longer videos with 5GB for source footage and 512MB for output render</li> </ul>
      *
      * @return self
      * @deprecated

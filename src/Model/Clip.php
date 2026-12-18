@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * Clip Class Doc Comment
  *
  * @category Class
  * @description A clip is a container for a specific type of asset, i.e. a title, image, video, audio or html. You use a Clip to define when an asset will display on the timeline, how long it will play for and transitions, filters and effects to apply to it.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -58,20 +58,22 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'asset' => '\ShotstackClient\Model\Asset',
-        'start' => '\ShotstackClient\Model\ClipStart',
-        'length' => '\ShotstackClient\Model\ClipLength',
+        'id' => 'string',
+        'asset' => '\Shotstack\Client\Model\Asset',
+        'start' => '\Shotstack\Client\Model\ClipStart',
+        'length' => '\Shotstack\Client\Model\ClipLength',
         'fit' => 'string',
-        'scale' => '\ShotstackClient\Model\ClipScale',
+        'scale' => '\Shotstack\Client\Model\ClipScale',
         'width' => 'float',
         'height' => 'float',
         'position' => 'string',
-        'offset' => '\ShotstackClient\Model\Offset',
-        'transition' => '\ShotstackClient\Model\Transition',
+        'offset' => '\Shotstack\Client\Model\Offset',
+        'transition' => '\Shotstack\Client\Model\Transition',
         'effect' => 'string',
         'filter' => 'string',
-        'opacity' => '\ShotstackClient\Model\ClipOpacity',
-        'transform' => '\ShotstackClient\Model\Transformation',
+        'filters' => '\Shotstack\Client\Model\Filter[]',
+        'opacity' => '\Shotstack\Client\Model\ClipOpacity',
+        'transform' => '\Shotstack\Client\Model\Transformation',
         'alias' => 'string'
     ];
 
@@ -83,6 +85,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'id' => null,
         'asset' => null,
         'start' => null,
         'length' => null,
@@ -95,6 +98,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
         'transition' => null,
         'effect' => null,
         'filter' => null,
+        'filters' => null,
         'opacity' => null,
         'transform' => null,
         'alias' => null
@@ -106,6 +110,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'id' => false,
         'asset' => false,
         'start' => false,
         'length' => false,
@@ -118,6 +123,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
         'transition' => false,
         'effect' => false,
         'filter' => false,
+        'filters' => false,
         'opacity' => false,
         'transform' => false,
         'alias' => false
@@ -209,6 +215,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'id' => 'id',
         'asset' => 'asset',
         'start' => 'start',
         'length' => 'length',
@@ -221,6 +228,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
         'transition' => 'transition',
         'effect' => 'effect',
         'filter' => 'filter',
+        'filters' => 'filters',
         'opacity' => 'opacity',
         'transform' => 'transform',
         'alias' => 'alias'
@@ -232,6 +240,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'id' => 'setId',
         'asset' => 'setAsset',
         'start' => 'setStart',
         'length' => 'setLength',
@@ -244,6 +253,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
         'transition' => 'setTransition',
         'effect' => 'setEffect',
         'filter' => 'setFilter',
+        'filters' => 'setFilters',
         'opacity' => 'setOpacity',
         'transform' => 'setTransform',
         'alias' => 'setAlias'
@@ -255,6 +265,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'id' => 'getId',
         'asset' => 'getAsset',
         'start' => 'getStart',
         'length' => 'getLength',
@@ -267,6 +278,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
         'transition' => 'getTransition',
         'effect' => 'getEffect',
         'filter' => 'getFilter',
+        'filters' => 'getFilters',
         'opacity' => 'getOpacity',
         'transform' => 'getTransform',
         'alias' => 'getAlias'
@@ -453,6 +465,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(array $data = null)
     {
+        $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('asset', $data ?? [], null);
         $this->setIfExists('start', $data ?? [], null);
         $this->setIfExists('length', $data ?? [], null);
@@ -465,6 +478,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('transition', $data ?? [], null);
         $this->setIfExists('effect', $data ?? [], null);
         $this->setIfExists('filter', $data ?? [], null);
+        $this->setIfExists('filters', $data ?? [], null);
         $this->setIfExists('opacity', $data ?? [], null);
         $this->setIfExists('transform', $data ?? [], null);
         $this->setIfExists('alias', $data ?? [], null);
@@ -578,9 +592,36 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
+     * Gets id
+     *
+     * @return string|null
+     */
+    public function getId()
+    {
+        return $this->container['id'];
+    }
+
+    /**
+     * Sets id
+     *
+     * @param string|null $id Optional client-generated identifier. Used by client SDKs (e.g. the Shotstack Studio SDK) to reference a clip across edits without relying on its position in the timeline. The render API does not use this field and it does not appear in render output.
+     *
+     * @return self
+     */
+    public function setId($id)
+    {
+        if (is_null($id)) {
+            throw new \InvalidArgumentException('non-nullable id cannot be null');
+        }
+        $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
      * Gets asset
      *
-     * @return \ShotstackClient\Model\Asset
+     * @return \Shotstack\Client\Model\Asset
      */
     public function getAsset()
     {
@@ -590,7 +631,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets asset
      *
-     * @param \ShotstackClient\Model\Asset $asset asset
+     * @param \Shotstack\Client\Model\Asset $asset asset
      *
      * @return self
      */
@@ -607,7 +648,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets start
      *
-     * @return \ShotstackClient\Model\ClipStart
+     * @return \Shotstack\Client\Model\ClipStart
      */
     public function getStart()
     {
@@ -617,7 +658,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets start
      *
-     * @param \ShotstackClient\Model\ClipStart $start start
+     * @param \Shotstack\Client\Model\ClipStart $start start
      *
      * @return self
      */
@@ -634,7 +675,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets length
      *
-     * @return \ShotstackClient\Model\ClipLength
+     * @return \Shotstack\Client\Model\ClipLength
      */
     public function getLength()
     {
@@ -644,7 +685,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets length
      *
-     * @param \ShotstackClient\Model\ClipLength $length length
+     * @param \Shotstack\Client\Model\ClipLength $length length
      *
      * @return self
      */
@@ -698,7 +739,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets scale
      *
-     * @return \ShotstackClient\Model\ClipScale|null
+     * @return \Shotstack\Client\Model\ClipScale|null
      */
     public function getScale()
     {
@@ -708,7 +749,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets scale
      *
-     * @param \ShotstackClient\Model\ClipScale|null $scale scale
+     * @param \Shotstack\Client\Model\ClipScale|null $scale scale
      *
      * @return self
      */
@@ -832,7 +873,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets offset
      *
-     * @return \ShotstackClient\Model\Offset|null
+     * @return \Shotstack\Client\Model\Offset|null
      */
     public function getOffset()
     {
@@ -842,7 +883,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets offset
      *
-     * @param \ShotstackClient\Model\Offset|null $offset offset
+     * @param \Shotstack\Client\Model\Offset|null $offset offset
      *
      * @return self
      */
@@ -859,7 +900,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets transition
      *
-     * @return \ShotstackClient\Model\Transition|null
+     * @return \Shotstack\Client\Model\Transition|null
      */
     public function getTransition()
     {
@@ -869,7 +910,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets transition
      *
-     * @param \ShotstackClient\Model\Transition|null $transition transition
+     * @param \Shotstack\Client\Model\Transition|null $transition transition
      *
      * @return self
      */
@@ -958,9 +999,36 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets filters
+     *
+     * @return \Shotstack\Client\Model\Filter[]|null
+     */
+    public function getFilters()
+    {
+        return $this->container['filters'];
+    }
+
+    /**
+     * Sets filters
+     *
+     * @param \Shotstack\Client\Model\Filter[]|null $filters A list of filters to apply to the Clip, in the order they appear. Each filter has a `type` and its own properties. The same type can be used more than once and numeric properties can be animated with [Tween](./#tocs_tween) objects. If `filter` is also set, the filters in this list are applied before it.
+     *
+     * @return self
+     */
+    public function setFilters($filters)
+    {
+        if (is_null($filters)) {
+            throw new \InvalidArgumentException('non-nullable filters cannot be null');
+        }
+        $this->container['filters'] = $filters;
+
+        return $this;
+    }
+
+    /**
      * Gets opacity
      *
-     * @return \ShotstackClient\Model\ClipOpacity|null
+     * @return \Shotstack\Client\Model\ClipOpacity|null
      */
     public function getOpacity()
     {
@@ -970,7 +1038,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets opacity
      *
-     * @param \ShotstackClient\Model\ClipOpacity|null $opacity opacity
+     * @param \Shotstack\Client\Model\ClipOpacity|null $opacity opacity
      *
      * @return self
      */
@@ -987,7 +1055,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets transform
      *
-     * @return \ShotstackClient\Model\Transformation|null
+     * @return \Shotstack\Client\Model\Transformation|null
      */
     public function getTransform()
     {
@@ -997,7 +1065,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets transform
      *
-     * @param \ShotstackClient\Model\Transformation|null $transform transform
+     * @param \Shotstack\Client\Model\Transformation|null $transform transform
      *
      * @return self
      */

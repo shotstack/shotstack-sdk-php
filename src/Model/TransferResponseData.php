@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * TransferResponseData Class Doc Comment
  *
  * @category Class
  * @description The type of resource (an asset) and the transfer attributes. Returned with [TransferResponse](#tocs_transferresponse).
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -59,7 +59,7 @@ class TransferResponseData implements ModelInterface, ArrayAccess, \JsonSerializ
       */
     protected static $openAPITypes = [
         'type' => 'string',
-        'attributes' => '\ShotstackClient\Model\TransferResponseAttributes'
+        'attributes' => '\Shotstack\Client\Model\TransferResponseAttributes'
     ];
 
     /**
@@ -327,7 +327,7 @@ class TransferResponseData implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets attributes
      *
-     * @return \ShotstackClient\Model\TransferResponseAttributes|null
+     * @return \Shotstack\Client\Model\TransferResponseAttributes|null
      */
     public function getAttributes()
     {
@@ -337,7 +337,7 @@ class TransferResponseData implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets attributes
      *
-     * @param \ShotstackClient\Model\TransferResponseAttributes|null $attributes attributes
+     * @param \Shotstack\Client\Model\TransferResponseAttributes|null $attributes attributes
      *
      * @return self
      */

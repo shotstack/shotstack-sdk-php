@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * TemplateResponse Class Doc Comment
  *
  * @category Class
  * @description The response received after a [template](#create-template) is submitted. The template is saved and a unique template id is returned.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class TemplateResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'success' => 'bool',
         'message' => 'string',
-        'response' => '\ShotstackClient\Model\TemplateResponseData'
+        'response' => '\Shotstack\Client\Model\TemplateResponseData'
     ];
 
     /**
@@ -370,7 +370,7 @@ class TemplateResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets response
      *
-     * @return \ShotstackClient\Model\TemplateResponseData
+     * @return \Shotstack\Client\Model\TemplateResponseData
      */
     public function getResponse()
     {
@@ -380,7 +380,7 @@ class TemplateResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets response
      *
-     * @param \ShotstackClient\Model\TemplateResponseData $response response
+     * @param \Shotstack\Client\Model\TemplateResponseData $response response
      *
      * @return self
      */

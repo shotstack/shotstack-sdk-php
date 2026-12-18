@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * RichTextGradient Class Doc Comment
  *
  * @category Class
  * @description Gradient properties for text fill.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class RichTextGradient implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'type' => 'string',
         'angle' => 'float',
-        'stops' => '\ShotstackClient\Model\RichTextGradientStopsInner[]'
+        'stops' => '\Shotstack\Client\Model\RichTextGradientStopsInner[]'
     ];
 
     /**
@@ -418,7 +418,7 @@ class RichTextGradient implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets stops
      *
-     * @return \ShotstackClient\Model\RichTextGradientStopsInner[]
+     * @return \Shotstack\Client\Model\RichTextGradientStopsInner[]
      */
     public function getStops()
     {
@@ -428,7 +428,7 @@ class RichTextGradient implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets stops
      *
-     * @param \ShotstackClient\Model\RichTextGradientStopsInner[] $stops Gradient color stops. Must have at least 2 stops.
+     * @param \Shotstack\Client\Model\RichTextGradientStopsInner[] $stops Gradient color stops. Must have at least 2 stops.
      *
      * @return self
      */

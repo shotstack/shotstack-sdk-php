@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * RichCaptionActive Class Doc Comment
  *
  * @category Class
  * @description Styling properties for the active/highlighted word.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -58,9 +58,9 @@ class RichCaptionActive implements ModelInterface, ArrayAccess, \JsonSerializabl
       * @var string[]
       */
     protected static $openAPITypes = [
-        'font' => '\ShotstackClient\Model\RichCaptionActiveFont',
-        'stroke' => '\ShotstackClient\Model\RichCaptionActiveStroke',
-        'shadow' => '\ShotstackClient\Model\RichCaptionActiveShadow'
+        'font' => '\Shotstack\Client\Model\RichCaptionActiveFont',
+        'stroke' => '\Shotstack\Client\Model\RichCaptionActiveStroke',
+        'shadow' => '\Shotstack\Client\Model\RichCaptionActiveShadow'
     ];
 
     /**
@@ -307,7 +307,7 @@ class RichCaptionActive implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets font
      *
-     * @return \ShotstackClient\Model\RichCaptionActiveFont|null
+     * @return \Shotstack\Client\Model\RichCaptionActiveFont|null
      */
     public function getFont()
     {
@@ -317,7 +317,7 @@ class RichCaptionActive implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets font
      *
-     * @param \ShotstackClient\Model\RichCaptionActiveFont|null $font font
+     * @param \Shotstack\Client\Model\RichCaptionActiveFont|null $font font
      *
      * @return self
      */
@@ -334,7 +334,7 @@ class RichCaptionActive implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets stroke
      *
-     * @return \ShotstackClient\Model\RichCaptionActiveStroke|null
+     * @return \Shotstack\Client\Model\RichCaptionActiveStroke|null
      */
     public function getStroke()
     {
@@ -344,7 +344,7 @@ class RichCaptionActive implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets stroke
      *
-     * @param \ShotstackClient\Model\RichCaptionActiveStroke|null $stroke stroke
+     * @param \Shotstack\Client\Model\RichCaptionActiveStroke|null $stroke stroke
      *
      * @return self
      */
@@ -361,7 +361,7 @@ class RichCaptionActive implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets shadow
      *
-     * @return \ShotstackClient\Model\RichCaptionActiveShadow|null
+     * @return \Shotstack\Client\Model\RichCaptionActiveShadow|null
      */
     public function getShadow()
     {
@@ -371,7 +371,7 @@ class RichCaptionActive implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets shadow
      *
-     * @param \ShotstackClient\Model\RichCaptionActiveShadow|null $shadow shadow
+     * @param \Shotstack\Client\Model\RichCaptionActiveShadow|null $shadow shadow
      *
      * @return self
      */

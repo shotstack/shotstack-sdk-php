@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * RichCaptionAnimation Class Doc Comment
  *
  * @category Class
  * @description Word-level animation properties for caption effects.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -377,7 +377,7 @@ class RichCaptionAnimation implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets style
      *
-     * @param string $style The animation style to apply to words: <ul>   <li>`karaoke` - Word-by-word color fill as spoken (shows all words, highlights active)</li>   <li>`highlight` - Word changes to active color when spoken (shows all words)</li>   <li>`pop` - Each word scales up when active</li>   <li>`fade` - Gradual opacity transition per word</li>   <li>`slide` - Words slide in from a direction</li>   <li>`bounce` - Spring animation on word appearance</li>   <li>`typewriter` - Words appear one by one and stay visible</li>   <li>`none` - No animation, all words visible immediately</li> </ul>
+     * @param string $style The animation style to apply to words: <ul>   <li>`karaoke` - Word-by-word color fill as spoken (shows all words, highlights active)</li>   <li>`highlight` - Word changes to active color when spoken (shows all words)</li>   <li>`pop` - Each word scales up when active</li>   <li>`fade` - Gradual opacity transition per word</li>   <li>`slide` - Words slide in, travelling in `direction`</li>   <li>`bounce` - Spring animation on word appearance</li>   <li>`typewriter` - Words appear one by one and stay visible</li>   <li>`none` - No animation, all words visible immediately</li> </ul>
      *
      * @return self
      */
@@ -414,7 +414,7 @@ class RichCaptionAnimation implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets direction
      *
-     * @param string|null $direction Direction for directional animations (slide). Only applicable when style is `slide`.
+     * @param string|null $direction The direction words travel when style is `slide`.
      *
      * @return self
      */

@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * TextAsset Class Doc Comment
  *
  * @category Class
- * @description The TextAsset is used to add text and titles to a video. The text can be styled with built in and custom [Fonts](#tocs_font). You can also add a background bounding box used to control wrapping and overflow. Emoticons are also supported.
- * @package  ShotstackClient
+ * @description **Notice: The TextAsset is deprecated, use the [RichTextAsset](#tocs_richtextasset) instead.** This type continues to function; no behaviour change for existing integrations.  The TextAsset is used to add text and titles to a video. The text can be styled with built in and custom [Fonts](#tocs_font). You can also add a background bounding box used to control wrapping and overflow. Emoticons are also supported.
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -62,11 +62,11 @@ class TextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
         'text' => 'string',
         'width' => 'int',
         'height' => 'int',
-        'font' => '\ShotstackClient\Model\TextFont',
-        'background' => '\ShotstackClient\Model\TextBackground',
-        'alignment' => '\ShotstackClient\Model\TextAlignment',
-        'stroke' => '\ShotstackClient\Model\TextAssetStroke',
-        'animation' => '\ShotstackClient\Model\TextAssetAnimation',
+        'font' => '\Shotstack\Client\Model\TextFont',
+        'background' => '\Shotstack\Client\Model\TextBackground',
+        'alignment' => '\Shotstack\Client\Model\TextAlignment',
+        'stroke' => '\Shotstack\Client\Model\TextAssetStroke',
+        'animation' => '\Shotstack\Client\Model\TextAssetAnimation',
         'ellipsis' => 'string'
     ];
 
@@ -502,7 +502,7 @@ class TextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets font
      *
-     * @return \ShotstackClient\Model\TextFont|null
+     * @return \Shotstack\Client\Model\TextFont|null
      */
     public function getFont()
     {
@@ -512,7 +512,7 @@ class TextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets font
      *
-     * @param \ShotstackClient\Model\TextFont|null $font font
+     * @param \Shotstack\Client\Model\TextFont|null $font font
      *
      * @return self
      */
@@ -529,7 +529,7 @@ class TextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets background
      *
-     * @return \ShotstackClient\Model\TextBackground|null
+     * @return \Shotstack\Client\Model\TextBackground|null
      */
     public function getBackground()
     {
@@ -539,7 +539,7 @@ class TextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets background
      *
-     * @param \ShotstackClient\Model\TextBackground|null $background background
+     * @param \Shotstack\Client\Model\TextBackground|null $background background
      *
      * @return self
      */
@@ -556,7 +556,7 @@ class TextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets alignment
      *
-     * @return \ShotstackClient\Model\TextAlignment|null
+     * @return \Shotstack\Client\Model\TextAlignment|null
      */
     public function getAlignment()
     {
@@ -566,7 +566,7 @@ class TextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets alignment
      *
-     * @param \ShotstackClient\Model\TextAlignment|null $alignment alignment
+     * @param \Shotstack\Client\Model\TextAlignment|null $alignment alignment
      *
      * @return self
      */
@@ -583,7 +583,7 @@ class TextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets stroke
      *
-     * @return \ShotstackClient\Model\TextAssetStroke|null
+     * @return \Shotstack\Client\Model\TextAssetStroke|null
      */
     public function getStroke()
     {
@@ -593,7 +593,7 @@ class TextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets stroke
      *
-     * @param \ShotstackClient\Model\TextAssetStroke|null $stroke stroke
+     * @param \Shotstack\Client\Model\TextAssetStroke|null $stroke stroke
      *
      * @return self
      */
@@ -610,7 +610,7 @@ class TextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets animation
      *
-     * @return \ShotstackClient\Model\TextAssetAnimation|null
+     * @return \Shotstack\Client\Model\TextAssetAnimation|null
      */
     public function getAnimation()
     {
@@ -620,7 +620,7 @@ class TextAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets animation
      *
-     * @param \ShotstackClient\Model\TextAssetAnimation|null $animation animation
+     * @param \Shotstack\Client\Model\TextAssetAnimation|null $animation animation
      *
      * @return self
      */

@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * RichCaptionAsset Class Doc Comment
  *
  * @category Class
- * @description The RichCaptionAsset provides word-level caption animations with rich-text styling. It supports karaoke-style highlighting, word-by-word animations, and advanced typography. Use with SRT/VTT files or auto-transcription via aliases.
- * @package  ShotstackClient
+ * @description The RichCaptionAsset provides word-level caption animations with rich-text styling. It supports karaoke-style highlighting, word-by-word animations, and advanced typography. Captions can be sourced from SRT/VTT/TTML subtitle files, from audio/video media URLs (auto-transcribed), or from alias references to other clips in the same timeline.
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -60,16 +60,16 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'type' => 'string',
         'src' => 'string',
-        'font' => '\ShotstackClient\Model\RichCaptionAssetFont',
-        'style' => '\ShotstackClient\Model\RichCaptionAssetStyle',
-        'stroke' => '\ShotstackClient\Model\RichTextStroke',
-        'shadow' => '\ShotstackClient\Model\RichTextShadow',
-        'background' => '\ShotstackClient\Model\RichTextBackground',
-        'border' => '\ShotstackClient\Model\Border',
-        'padding' => '\ShotstackClient\Model\RichCaptionAssetPadding',
-        'align' => '\ShotstackClient\Model\RichTextAlignment',
-        'active' => '\ShotstackClient\Model\RichCaptionActive',
-        'animation' => '\ShotstackClient\Model\RichCaptionAnimation'
+        'font' => '\Shotstack\Client\Model\RichCaptionAssetFont',
+        'style' => '\Shotstack\Client\Model\RichCaptionAssetStyle',
+        'stroke' => '\Shotstack\Client\Model\RichTextStroke',
+        'shadow' => '\Shotstack\Client\Model\RichTextShadow',
+        'background' => '\Shotstack\Client\Model\RichTextBackground',
+        'border' => '\Shotstack\Client\Model\RichTextBorder',
+        'padding' => '\Shotstack\Client\Model\RichCaptionAssetPadding',
+        'align' => '\Shotstack\Client\Model\RichTextAlignment',
+        'active' => '\Shotstack\Client\Model\RichCaptionActive',
+        'animation' => '\Shotstack\Client\Model\RichCaptionAnimation'
     ];
 
     /**
@@ -449,7 +449,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets src
      *
-     * @param string $src The URL to an SRT or VTT subtitles file, or an alias reference to auto-generate captions from an audio or video clip. For file URLs, the URL must be publicly accessible or include credentials. For auto-captioning, use the format `alias://clip-name` where clip-name is the alias of an audio, video, or text-to-speech clip.
+     * @param string $src Source for the caption words. Accepts three formats: (1) the URL to a subtitle file (`.srt`, `.vtt`, `.ttml`, or `.dfxp`) which is parsed directly; (2) the URL to an audio or video media file (`.mp4`, `.mov`, `.webm`, `.mp3`, `.wav`, `.m4a`, `.flac`, `.aac`, `.ogg`, and related formats) which is auto-transcribed; (3) an alias reference in the form `alias://clip-name` where `clip-name` is the alias of another audio, video, or text-to-speech clip in the same timeline — the referenced clip's source is auto-transcribed. For file URLs, the URL must be publicly accessible or include credentials. Content is classified at runtime and unsupported content types (HTML, PDF, images, archives) are rejected with a structured error.
      *
      * @return self
      */
@@ -471,7 +471,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets font
      *
-     * @return \ShotstackClient\Model\RichCaptionAssetFont|null
+     * @return \Shotstack\Client\Model\RichCaptionAssetFont|null
      */
     public function getFont()
     {
@@ -481,7 +481,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets font
      *
-     * @param \ShotstackClient\Model\RichCaptionAssetFont|null $font font
+     * @param \Shotstack\Client\Model\RichCaptionAssetFont|null $font font
      *
      * @return self
      */
@@ -498,7 +498,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets style
      *
-     * @return \ShotstackClient\Model\RichCaptionAssetStyle|null
+     * @return \Shotstack\Client\Model\RichCaptionAssetStyle|null
      */
     public function getStyle()
     {
@@ -508,7 +508,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets style
      *
-     * @param \ShotstackClient\Model\RichCaptionAssetStyle|null $style style
+     * @param \Shotstack\Client\Model\RichCaptionAssetStyle|null $style style
      *
      * @return self
      */
@@ -525,7 +525,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets stroke
      *
-     * @return \ShotstackClient\Model\RichTextStroke|null
+     * @return \Shotstack\Client\Model\RichTextStroke|null
      */
     public function getStroke()
     {
@@ -535,7 +535,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets stroke
      *
-     * @param \ShotstackClient\Model\RichTextStroke|null $stroke stroke
+     * @param \Shotstack\Client\Model\RichTextStroke|null $stroke stroke
      *
      * @return self
      */
@@ -552,7 +552,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets shadow
      *
-     * @return \ShotstackClient\Model\RichTextShadow|null
+     * @return \Shotstack\Client\Model\RichTextShadow|null
      */
     public function getShadow()
     {
@@ -562,7 +562,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets shadow
      *
-     * @param \ShotstackClient\Model\RichTextShadow|null $shadow shadow
+     * @param \Shotstack\Client\Model\RichTextShadow|null $shadow shadow
      *
      * @return self
      */
@@ -579,7 +579,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets background
      *
-     * @return \ShotstackClient\Model\RichTextBackground|null
+     * @return \Shotstack\Client\Model\RichTextBackground|null
      */
     public function getBackground()
     {
@@ -589,7 +589,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets background
      *
-     * @param \ShotstackClient\Model\RichTextBackground|null $background background
+     * @param \Shotstack\Client\Model\RichTextBackground|null $background background
      *
      * @return self
      */
@@ -606,7 +606,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets border
      *
-     * @return \ShotstackClient\Model\Border|null
+     * @return \Shotstack\Client\Model\RichTextBorder|null
      */
     public function getBorder()
     {
@@ -616,7 +616,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets border
      *
-     * @param \ShotstackClient\Model\Border|null $border border
+     * @param \Shotstack\Client\Model\RichTextBorder|null $border border
      *
      * @return self
      */
@@ -633,7 +633,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets padding
      *
-     * @return \ShotstackClient\Model\RichCaptionAssetPadding|null
+     * @return \Shotstack\Client\Model\RichCaptionAssetPadding|null
      */
     public function getPadding()
     {
@@ -643,7 +643,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets padding
      *
-     * @param \ShotstackClient\Model\RichCaptionAssetPadding|null $padding padding
+     * @param \Shotstack\Client\Model\RichCaptionAssetPadding|null $padding padding
      *
      * @return self
      */
@@ -660,7 +660,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets align
      *
-     * @return \ShotstackClient\Model\RichTextAlignment|null
+     * @return \Shotstack\Client\Model\RichTextAlignment|null
      */
     public function getAlign()
     {
@@ -670,7 +670,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets align
      *
-     * @param \ShotstackClient\Model\RichTextAlignment|null $align align
+     * @param \Shotstack\Client\Model\RichTextAlignment|null $align align
      *
      * @return self
      */
@@ -687,7 +687,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets active
      *
-     * @return \ShotstackClient\Model\RichCaptionActive|null
+     * @return \Shotstack\Client\Model\RichCaptionActive|null
      */
     public function getActive()
     {
@@ -697,7 +697,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets active
      *
-     * @param \ShotstackClient\Model\RichCaptionActive|null $active active
+     * @param \Shotstack\Client\Model\RichCaptionActive|null $active active
      *
      * @return self
      */
@@ -714,7 +714,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets animation
      *
-     * @return \ShotstackClient\Model\RichCaptionAnimation|null
+     * @return \Shotstack\Client\Model\RichCaptionAnimation|null
      */
     public function getAnimation()
     {
@@ -724,7 +724,7 @@ class RichCaptionAsset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets animation
      *
-     * @param \ShotstackClient\Model\RichCaptionAnimation|null $animation animation
+     * @param \Shotstack\Client\Model\RichCaptionAnimation|null $animation animation
      *
      * @return self
      */

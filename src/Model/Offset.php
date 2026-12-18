@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * Offset Class Doc Comment
  *
  * @category Class
  * @description Offsets the position of an asset horizontally or vertically by a relative distance.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -58,8 +58,8 @@ class Offset implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'x' => '\ShotstackClient\Model\OffsetX',
-        'y' => '\ShotstackClient\Model\OffsetY'
+        'x' => '\Shotstack\Client\Model\OffsetX',
+        'y' => '\Shotstack\Client\Model\OffsetY'
     ];
 
     /**
@@ -300,7 +300,7 @@ class Offset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets x
      *
-     * @return \ShotstackClient\Model\OffsetX|null
+     * @return \Shotstack\Client\Model\OffsetX|null
      */
     public function getX()
     {
@@ -310,7 +310,7 @@ class Offset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets x
      *
-     * @param \ShotstackClient\Model\OffsetX|null $x x
+     * @param \Shotstack\Client\Model\OffsetX|null $x x
      *
      * @return self
      */
@@ -327,7 +327,7 @@ class Offset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets y
      *
-     * @return \ShotstackClient\Model\OffsetY|null
+     * @return \Shotstack\Client\Model\OffsetY|null
      */
     public function getY()
     {
@@ -337,7 +337,7 @@ class Offset implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets y
      *
-     * @param \ShotstackClient\Model\OffsetY|null $y y
+     * @param \Shotstack\Client\Model\OffsetY|null $y y
      *
      * @return self
      */

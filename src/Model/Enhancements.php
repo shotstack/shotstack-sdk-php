@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * Enhancements Class Doc Comment
  *
  * @category Class
  * @description Enhancements that can be applied to a rendition. Currently only supports the Dolby audio enhancement.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -58,7 +58,7 @@ class Enhancements implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'audio' => '\ShotstackClient\Model\AudioEnhancement'
+        'audio' => '\Shotstack\Client\Model\AudioEnhancement'
     ];
 
     /**
@@ -293,7 +293,7 @@ class Enhancements implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets audio
      *
-     * @return \ShotstackClient\Model\AudioEnhancement|null
+     * @return \Shotstack\Client\Model\AudioEnhancement|null
      */
     public function getAudio()
     {
@@ -303,7 +303,7 @@ class Enhancements implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets audio
      *
-     * @param \ShotstackClient\Model\AudioEnhancement|null $audio audio
+     * @param \Shotstack\Client\Model\AudioEnhancement|null $audio audio
      *
      * @return self
      */

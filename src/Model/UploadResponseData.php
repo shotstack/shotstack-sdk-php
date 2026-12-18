@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * UploadResponseData Class Doc Comment
  *
  * @category Class
  * @description The type of resource (an upload), it&#39;s id and attributes of the upload request.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class UploadResponseData implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static $openAPITypes = [
         'type' => 'string',
         'id' => 'string',
-        'attributes' => '\ShotstackClient\Model\UploadResponseAttributes'
+        'attributes' => '\Shotstack\Client\Model\UploadResponseAttributes'
     ];
 
     /**
@@ -370,7 +370,7 @@ class UploadResponseData implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets attributes
      *
-     * @return \ShotstackClient\Model\UploadResponseAttributes
+     * @return \Shotstack\Client\Model\UploadResponseAttributes
      */
     public function getAttributes()
     {
@@ -380,7 +380,7 @@ class UploadResponseData implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets attributes
      *
-     * @param \ShotstackClient\Model\UploadResponseAttributes $attributes attributes
+     * @param \Shotstack\Client\Model\UploadResponseAttributes $attributes attributes
      *
      * @return self
      */

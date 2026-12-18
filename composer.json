@@ -1,6 +1,5 @@
 {
     "name": "shotstack/shotstack-sdk-php",
-    "version": "0.2.6",
     "description": "Official PHP SDK for the Shotstack Cloud Video Editing API",
     "type": "library",
     "keywords": [

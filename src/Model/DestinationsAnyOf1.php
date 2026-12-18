@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * DestinationsAnyOf1 Class Doc Comment
  *
  * @category Class
- * @description Send videos and assets to [Akamai NetStorage](https://techdocs.akamai.com/netstorage-usage/docs). Send files to your NetStorage upload directory with a custom path and filename. Akamai credentials are required and added via the [dashboard](https://dashboard.shotstack.io/integrations/akamai-netstorage), not in the request.
- * @package  ShotstackClient
+ * @description Send videos and assets to [Akamai NetStorage](https://techdocs.akamai.com/netstorage/docs). Send files to your NetStorage upload directory with a custom path and filename. Akamai credentials are required and added via the [dashboard](https://dashboard.shotstack.io/integrations/akamai-netstorage), not in the request.
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -59,7 +59,7 @@ class DestinationsAnyOf1 implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static $openAPITypes = [
         'provider' => 'string',
-        'options' => '\ShotstackClient\Model\DestinationsAnyOf1Options'
+        'options' => '\Shotstack\Client\Model\DestinationsAnyOf1Options'
     ];
 
     /**
@@ -330,7 +330,7 @@ class DestinationsAnyOf1 implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets options
      *
-     * @return \ShotstackClient\Model\DestinationsAnyOf1Options|null
+     * @return \Shotstack\Client\Model\DestinationsAnyOf1Options|null
      */
     public function getOptions()
     {
@@ -340,7 +340,7 @@ class DestinationsAnyOf1 implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets options
      *
-     * @param \ShotstackClient\Model\DestinationsAnyOf1Options|null $options options
+     * @param \Shotstack\Client\Model\DestinationsAnyOf1Options|null $options options
      *
      * @return self
      */

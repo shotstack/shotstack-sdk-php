@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * SvgAsset Class Doc Comment
  *
  * @category Class
  * @description The SvgAsset is used to add scalable vector graphics (SVG) to a video using raw SVG markup.  **Supported elements:** &#x60;&lt;path&gt;&#x60;, &#x60;&lt;rect&gt;&#x60;, &#x60;&lt;circle&gt;&#x60;, &#x60;&lt;ellipse&gt;&#x60;, &#x60;&lt;line&gt;&#x60;, &#x60;&lt;polygon&gt;&#x60;, &#x60;&lt;polyline&gt;&#x60;  **Automatically extracted from SVG markup:** - Path data (converted to a single combined path) - Fill color (from &#x60;fill&#x60; attribute or &#x60;style&#x60;) - Stroke color and width (from attributes or &#x60;style&#x60;) - Dimensions (from &#x60;width&#x60;/&#x60;height&#x60; or &#x60;viewBox&#x60;) - Opacity (from &#x60;opacity&#x60; attribute)  See [W3C SVG 2 Specification](https://www.w3.org/TR/SVG2/) for path data syntax.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>

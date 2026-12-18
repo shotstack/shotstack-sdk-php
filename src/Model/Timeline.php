@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * Timeline Class Doc Comment
  *
  * @category Class
  * @description A timeline represents the contents of a video edit over time, an audio edit over time, in seconds, or an image layout. A timeline consists of layers called tracks. Tracks are composed of titles, images, audio, html or video segments referred to as clips which are placed along the track at specific starting point and lasting for a specific amount of time.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -58,10 +58,10 @@ class Timeline implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'soundtrack' => '\ShotstackClient\Model\Soundtrack',
+        'soundtrack' => '\Shotstack\Client\Model\Soundtrack',
         'background' => 'string',
-        'fonts' => '\ShotstackClient\Model\Font[]',
-        'tracks' => '\ShotstackClient\Model\Track[]',
+        'fonts' => '\Shotstack\Client\Model\Font[]',
+        'tracks' => '\Shotstack\Client\Model\Track[]',
         'cache' => 'bool'
     ];
 
@@ -328,7 +328,8 @@ class Timeline implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets soundtrack
      *
-     * @return \ShotstackClient\Model\Soundtrack|null
+     * @return \Shotstack\Client\Model\Soundtrack|null
+     * @deprecated
      */
     public function getSoundtrack()
     {
@@ -338,9 +339,10 @@ class Timeline implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets soundtrack
      *
-     * @param \ShotstackClient\Model\Soundtrack|null $soundtrack soundtrack
+     * @param \Shotstack\Client\Model\Soundtrack|null $soundtrack soundtrack
      *
      * @return self
+     * @deprecated
      */
     public function setSoundtrack($soundtrack)
     {
@@ -382,7 +384,7 @@ class Timeline implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets fonts
      *
-     * @return \ShotstackClient\Model\Font[]|null
+     * @return \Shotstack\Client\Model\Font[]|null
      */
     public function getFonts()
     {
@@ -392,7 +394,7 @@ class Timeline implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets fonts
      *
-     * @param \ShotstackClient\Model\Font[]|null $fonts An array of custom fonts to be downloaded for use by the HTML assets.
+     * @param \Shotstack\Client\Model\Font[]|null $fonts An array of custom fonts to be downloaded for use by the HTML assets.
      *
      * @return self
      */
@@ -409,7 +411,7 @@ class Timeline implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets tracks
      *
-     * @return \ShotstackClient\Model\Track[]
+     * @return \Shotstack\Client\Model\Track[]
      */
     public function getTracks()
     {
@@ -419,7 +421,7 @@ class Timeline implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets tracks
      *
-     * @param \ShotstackClient\Model\Track[] $tracks A timeline consists of an array of tracks, each track containing clips. Tracks are layered on top of each other in the same order they are added to the array with the top most track layered over the top of those below it. Ensure that a track containing titles is the top most track so that it is displayed above videos and images.
+     * @param \Shotstack\Client\Model\Track[] $tracks A timeline consists of an array of tracks, each track containing clips. Tracks are layered on top of each other in the same order they are added to the array with the top most track layered over the top of those below it. Ensure that a track containing titles is the top most track so that it is displayed above videos and images.
      *
      * @return self
      */

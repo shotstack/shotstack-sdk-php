@@ -5,7 +5,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,17 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace ShotstackClient\Model;
+namespace Shotstack\Client\Model;
 
 use \ArrayAccess;
-use \ShotstackClient\ObjectSerializer;
+use \Shotstack\Client\ObjectSerializer;
 
 /**
  * VimeoDestinationOptions Class Doc Comment
  *
  * @category Class
  * @description Pass additional options to control how Vimeo publishes video, including name, description and privacy settings.
- * @package  ShotstackClient
+ * @package  Shotstack\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class VimeoDestinationOptions implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPITypes = [
         'name' => 'string',
         'description' => 'string',
-        'privacy' => '\ShotstackClient\Model\VimeoDestinationPrivacyOptions',
+        'privacy' => '\Shotstack\Client\Model\VimeoDestinationPrivacyOptions',
         'folder_uri' => 'string'
     ];
 
@@ -368,7 +368,7 @@ class VimeoDestinationOptions implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets privacy
      *
-     * @return \ShotstackClient\Model\VimeoDestinationPrivacyOptions|null
+     * @return \Shotstack\Client\Model\VimeoDestinationPrivacyOptions|null
      */
     public function getPrivacy()
     {
@@ -378,7 +378,7 @@ class VimeoDestinationOptions implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets privacy
      *
-     * @param \ShotstackClient\Model\VimeoDestinationPrivacyOptions|null $privacy privacy
+     * @param \Shotstack\Client\Model\VimeoDestinationPrivacyOptions|null $privacy privacy
      *
      * @return self
      */
