@@ -14,6 +14,7 @@ For examples of how to use the SDK to create videos using code checkout the PHP 
 - [Using the PHP SDK](#using-the-php-sdk)
     - [Requirements](#requirements)
     - [Installation](#installation)
+    - [Upgrading from 0.2.x](#upgrading-from-02x)
   - [Video Editing](#video-editing)
     - [Video Editing Example](#video-editing-example)
     - [Status Check Example](#status-check-example)
@@ -94,6 +95,12 @@ The recommended way to use the SDK is as a composer package. Install using the c
 ```bash
 composer require shotstack/shotstack-sdk-php
 ```
+
+### Upgrading from 0.2.x
+
+The client classes and methods are the same as in 0.2.x, except `CreateApi` and its models: the Create API is no
+longer part of the API definition. 1.x adds models for the features added to the API since, and its version matches the [Shotstack OpenAPI definition](https://github.com/shotstack/oas-api-definition) it is
+generated from.
 
 ## Video Editing
 
