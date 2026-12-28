@@ -59,6 +59,7 @@ class GoogleDriveDestinationOptions implements ModelInterface, ArrayAccess, \Jso
       */
     protected static $openAPITypes = [
         'folder_id' => 'string',
+        'link_sharing' => 'bool',
         'filename' => 'string'
     ];
 
@@ -71,6 +72,7 @@ class GoogleDriveDestinationOptions implements ModelInterface, ArrayAccess, \Jso
       */
     protected static $openAPIFormats = [
         'folder_id' => null,
+        'link_sharing' => null,
         'filename' => null
     ];
 
@@ -81,6 +83,7 @@ class GoogleDriveDestinationOptions implements ModelInterface, ArrayAccess, \Jso
       */
     protected static array $openAPINullables = [
         'folder_id' => false,
+        'link_sharing' => false,
         'filename' => false
     ];
 
@@ -171,6 +174,7 @@ class GoogleDriveDestinationOptions implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $attributeMap = [
         'folder_id' => 'folderId',
+        'link_sharing' => 'linkSharing',
         'filename' => 'filename'
     ];
 
@@ -181,6 +185,7 @@ class GoogleDriveDestinationOptions implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $setters = [
         'folder_id' => 'setFolderId',
+        'link_sharing' => 'setLinkSharing',
         'filename' => 'setFilename'
     ];
 
@@ -191,6 +196,7 @@ class GoogleDriveDestinationOptions implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $getters = [
         'folder_id' => 'getFolderId',
+        'link_sharing' => 'getLinkSharing',
         'filename' => 'getFilename'
     ];
 
@@ -252,6 +258,7 @@ class GoogleDriveDestinationOptions implements ModelInterface, ArrayAccess, \Jso
     public function __construct(array $data = null)
     {
         $this->setIfExists('folder_id', $data ?? [], null);
+        $this->setIfExists('link_sharing', $data ?? [], true);
         $this->setIfExists('filename', $data ?? [], null);
     }
 
@@ -320,6 +327,33 @@ class GoogleDriveDestinationOptions implements ModelInterface, ArrayAccess, \Jso
             throw new \InvalidArgumentException('non-nullable folder_id cannot be null');
         }
         $this->container['folder_id'] = $folder_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets link_sharing
+     *
+     * @return bool|null
+     */
+    public function getLinkSharing()
+    {
+        return $this->container['link_sharing'];
+    }
+
+    /**
+     * Sets link_sharing
+     *
+     * @param bool|null $link_sharing When true, files are shared so anyone with the link can view. This is the default. With it, delivery to a shared drive that forbids link sharing fails, so set false to preserve the folder's own access settings.
+     *
+     * @return self
+     */
+    public function setLinkSharing($link_sharing)
+    {
+        if (is_null($link_sharing)) {
+            throw new \InvalidArgumentException('non-nullable link_sharing cannot be null');
+        }
+        $this->container['link_sharing'] = $link_sharing;
 
         return $this;
     }
