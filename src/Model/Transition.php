@@ -59,7 +59,9 @@ class Transition implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'in' => 'string',
-        'out' => 'string'
+        'out' => 'string',
+        'in_length' => 'float',
+        'out_length' => 'float'
     ];
 
     /**
@@ -71,7 +73,9 @@ class Transition implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'in' => null,
-        'out' => null
+        'out' => null,
+        'in_length' => null,
+        'out_length' => null
     ];
 
     /**
@@ -81,7 +85,9 @@ class Transition implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static array $openAPINullables = [
         'in' => false,
-        'out' => false
+        'out' => false,
+        'in_length' => false,
+        'out_length' => false
     ];
 
     /**
@@ -171,7 +177,9 @@ class Transition implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'in' => 'in',
-        'out' => 'out'
+        'out' => 'out',
+        'in_length' => 'inLength',
+        'out_length' => 'outLength'
     ];
 
     /**
@@ -181,7 +189,9 @@ class Transition implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'in' => 'setIn',
-        'out' => 'setOut'
+        'out' => 'setOut',
+        'in_length' => 'setInLength',
+        'out_length' => 'setOutLength'
     ];
 
     /**
@@ -191,7 +201,9 @@ class Transition implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'in' => 'getIn',
-        'out' => 'getOut'
+        'out' => 'getOut',
+        'in_length' => 'getInLength',
+        'out_length' => 'getOutLength'
     ];
 
     /**
@@ -523,6 +535,8 @@ class Transition implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('in', $data ?? [], null);
         $this->setIfExists('out', $data ?? [], null);
+        $this->setIfExists('in_length', $data ?? [], null);
+        $this->setIfExists('out_length', $data ?? [], null);
     }
 
     /**
@@ -568,6 +582,14 @@ class Transition implements ModelInterface, ArrayAccess, \JsonSerializable
                 $this->container['out'],
                 implode("', '", $allowedValues)
             );
+        }
+
+        if (!is_null($this->container['in_length']) && ($this->container['in_length'] < 0.1)) {
+            $invalidProperties[] = "invalid value for 'in_length', must be bigger than or equal to 0.1.";
+        }
+
+        if (!is_null($this->container['out_length']) && ($this->container['out_length'] < 0.1)) {
+            $invalidProperties[] = "invalid value for 'out_length', must be bigger than or equal to 0.1.";
         }
 
         return $invalidProperties;
@@ -655,6 +677,70 @@ class Transition implements ModelInterface, ArrayAccess, \JsonSerializable
             );
         }
         $this->container['out'] = $out;
+
+        return $this;
+    }
+
+    /**
+     * Gets in_length
+     *
+     * @return float|null
+     */
+    public function getInLength()
+    {
+        return $this->container['in_length'];
+    }
+
+    /**
+     * Sets in_length
+     *
+     * @param float|null $in_length **Beta: this may still change.** How long the transition in takes, in seconds. Replaces the speed set by the transition name, and is limited to the length of the Clip.
+     *
+     * @return self
+     */
+    public function setInLength($in_length)
+    {
+        if (is_null($in_length)) {
+            throw new \InvalidArgumentException('non-nullable in_length cannot be null');
+        }
+
+        if (($in_length < 0.1)) {
+            throw new \InvalidArgumentException('invalid value for $in_length when calling Transition., must be bigger than or equal to 0.1.');
+        }
+
+        $this->container['in_length'] = $in_length;
+
+        return $this;
+    }
+
+    /**
+     * Gets out_length
+     *
+     * @return float|null
+     */
+    public function getOutLength()
+    {
+        return $this->container['out_length'];
+    }
+
+    /**
+     * Sets out_length
+     *
+     * @param float|null $out_length **Beta: this may still change.** How long the transition out takes, in seconds. Replaces the speed set by the transition name, and is limited to the length of the Clip.
+     *
+     * @return self
+     */
+    public function setOutLength($out_length)
+    {
+        if (is_null($out_length)) {
+            throw new \InvalidArgumentException('non-nullable out_length cannot be null');
+        }
+
+        if (($out_length < 0.1)) {
+            throw new \InvalidArgumentException('invalid value for $out_length when calling Transition., must be bigger than or equal to 0.1.');
+        }
+
+        $this->container['out_length'] = $out_length;
 
         return $this;
     }

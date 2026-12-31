@@ -72,6 +72,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
         'effect' => 'string',
         'filter' => 'string',
         'filters' => '\Shotstack\Client\Model\Filter[]',
+        'blend_mode' => 'string',
         'opacity' => '\Shotstack\Client\Model\ClipOpacity',
         'transform' => '\Shotstack\Client\Model\Transformation',
         'alias' => 'string'
@@ -99,6 +100,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
         'effect' => null,
         'filter' => null,
         'filters' => null,
+        'blend_mode' => null,
         'opacity' => null,
         'transform' => null,
         'alias' => null
@@ -124,6 +126,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
         'effect' => false,
         'filter' => false,
         'filters' => false,
+        'blend_mode' => false,
         'opacity' => false,
         'transform' => false,
         'alias' => false
@@ -229,6 +232,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
         'effect' => 'effect',
         'filter' => 'filter',
         'filters' => 'filters',
+        'blend_mode' => 'blendMode',
         'opacity' => 'opacity',
         'transform' => 'transform',
         'alias' => 'alias'
@@ -254,6 +258,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
         'effect' => 'setEffect',
         'filter' => 'setFilter',
         'filters' => 'setFilters',
+        'blend_mode' => 'setBlendMode',
         'opacity' => 'setOpacity',
         'transform' => 'setTransform',
         'alias' => 'setAlias'
@@ -279,6 +284,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
         'effect' => 'getEffect',
         'filter' => 'getFilter',
         'filters' => 'getFilters',
+        'blend_mode' => 'getBlendMode',
         'opacity' => 'getOpacity',
         'transform' => 'getTransform',
         'alias' => 'getAlias'
@@ -365,6 +371,19 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     public const FILTER_LIGHTEN = 'lighten';
     public const FILTER_MUTED = 'muted';
     public const FILTER_NEGATIVE = 'negative';
+    public const BLEND_MODE_NORMAL = 'normal';
+    public const BLEND_MODE_MULTIPLY = 'multiply';
+    public const BLEND_MODE_SCREEN = 'screen';
+    public const BLEND_MODE_OVERLAY = 'overlay';
+    public const BLEND_MODE_DARKEN = 'darken';
+    public const BLEND_MODE_LIGHTEN = 'lighten';
+    public const BLEND_MODE_COLOR_DODGE = 'color-dodge';
+    public const BLEND_MODE_COLOR_BURN = 'color-burn';
+    public const BLEND_MODE_HARD_LIGHT = 'hard-light';
+    public const BLEND_MODE_SOFT_LIGHT = 'soft-light';
+    public const BLEND_MODE_DIFFERENCE = 'difference';
+    public const BLEND_MODE_EXCLUSION = 'exclusion';
+    public const BLEND_MODE_PLUS_LIGHTER = 'plus-lighter';
 
     /**
      * Gets allowable values of the enum
@@ -451,6 +470,30 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getBlendModeAllowableValues()
+    {
+        return [
+            self::BLEND_MODE_NORMAL,
+            self::BLEND_MODE_MULTIPLY,
+            self::BLEND_MODE_SCREEN,
+            self::BLEND_MODE_OVERLAY,
+            self::BLEND_MODE_DARKEN,
+            self::BLEND_MODE_LIGHTEN,
+            self::BLEND_MODE_COLOR_DODGE,
+            self::BLEND_MODE_COLOR_BURN,
+            self::BLEND_MODE_HARD_LIGHT,
+            self::BLEND_MODE_SOFT_LIGHT,
+            self::BLEND_MODE_DIFFERENCE,
+            self::BLEND_MODE_EXCLUSION,
+            self::BLEND_MODE_PLUS_LIGHTER,
+        ];
+    }
+
+    /**
      * Associative array for storing property values
      *
      * @var mixed[]
@@ -479,6 +522,7 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('effect', $data ?? [], null);
         $this->setIfExists('filter', $data ?? [], null);
         $this->setIfExists('filters', $data ?? [], null);
+        $this->setIfExists('blend_mode', $data ?? [], null);
         $this->setIfExists('opacity', $data ?? [], null);
         $this->setIfExists('transform', $data ?? [], null);
         $this->setIfExists('alias', $data ?? [], null);
@@ -568,6 +612,15 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'filter', must be one of '%s'",
                 $this->container['filter'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getBlendModeAllowableValues();
+        if (!is_null($this->container['blend_mode']) && !in_array($this->container['blend_mode'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'blend_mode', must be one of '%s'",
+                $this->container['blend_mode'],
                 implode("', '", $allowedValues)
             );
         }
@@ -1021,6 +1074,43 @@ class Clip implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable filters cannot be null');
         }
         $this->container['filters'] = $filters;
+
+        return $this;
+    }
+
+    /**
+     * Gets blend_mode
+     *
+     * @return string|null
+     */
+    public function getBlendMode()
+    {
+        return $this->container['blend_mode'];
+    }
+
+    /**
+     * Sets blend_mode
+     *
+     * @param string|null $blend_mode **Beta: this may still change.** How the colors of the Clip mix with the tracks below it. The values are the same as the CSS `mix-blend-mode` property. <ul>   <li>`normal` <b>(default)</b> - cover what is below</li>   <li>`multiply` - darken, so white disappears</li>   <li>`screen` - lighten, so black disappears</li>   <li>`overlay` - multiply the dark areas and screen the light areas</li>   <li>`darken` - keep the darker color</li>   <li>`lighten` - keep the lighter color</li>   <li>`color-dodge` - brighten what is below to reflect the Clip</li>   <li>`color-burn` - darken what is below to reflect the Clip</li>   <li>`hard-light` - like `overlay`, decided by the colors of the Clip</li>   <li>`soft-light` - a softer `hard-light`</li>   <li>`difference` - subtract the darker color from the lighter one</li>   <li>`exclusion` - like `difference` with less contrast</li>   <li>`plus-lighter` - add the colors together</li> </ul>
+     *
+     * @return self
+     */
+    public function setBlendMode($blend_mode)
+    {
+        if (is_null($blend_mode)) {
+            throw new \InvalidArgumentException('non-nullable blend_mode cannot be null');
+        }
+        $allowedValues = $this->getBlendModeAllowableValues();
+        if (!in_array($blend_mode, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'blend_mode', must be one of '%s'",
+                    $blend_mode,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['blend_mode'] = $blend_mode;
 
         return $this;
     }

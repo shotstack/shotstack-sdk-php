@@ -518,6 +518,7 @@ class Asset implements ModelInterface, ArrayAccess, \JsonSerializable
     public const TYPE_TITLE = 'title';
     public const TYPE_SHAPE = 'shape';
     public const TYPE_SVG = 'svg';
+    public const TYPE_ADJUSTMENT = 'adjustment';
     public const TYPE_TEXT_TO_IMAGE = 'text-to-image';
     public const TYPE_IMAGE_TO_VIDEO = 'image-to-video';
     public const TYPE_TEXT_TO_SPEECH = 'text-to-speech';
@@ -587,6 +588,7 @@ class Asset implements ModelInterface, ArrayAccess, \JsonSerializable
             self::TYPE_TITLE,
             self::TYPE_SHAPE,
             self::TYPE_SVG,
+            self::TYPE_ADJUSTMENT,
             self::TYPE_TEXT_TO_IMAGE,
             self::TYPE_IMAGE_TO_VIDEO,
             self::TYPE_TEXT_TO_SPEECH,

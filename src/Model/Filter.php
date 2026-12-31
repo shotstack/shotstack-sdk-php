@@ -59,7 +59,7 @@ class Filter implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'type' => 'string',
-        'value' => '\Shotstack\Client\Model\PixelateFilterValue',
+        'value' => '\Shotstack\Client\Model\VignetteFilterValue',
         'exposure' => '\Shotstack\Client\Model\GradeFilterExposure',
         'temperature' => '\Shotstack\Client\Model\GradeFilterTemperature',
         'tint' => '\Shotstack\Client\Model\GradeFilterTint',
@@ -299,6 +299,13 @@ class Filter implements ModelInterface, ArrayAccess, \JsonSerializable
     public const TYPE_PIXELATE = 'pixelate';
     public const TYPE_RGB_SPLIT = 'rgbSplit';
     public const TYPE_NEGATIVE = 'negative';
+    public const TYPE_VIGNETTE = 'vignette';
+    public const TYPE_DUSK = 'dusk';
+    public const TYPE_FADED = 'faded';
+    public const TYPE_MONO = 'mono';
+    public const TYPE_NOIR = 'noir';
+    public const TYPE_SEPIA = 'sepia';
+    public const TYPE_SILVER = 'silver';
 
     /**
      * Gets allowable values of the enum
@@ -318,6 +325,13 @@ class Filter implements ModelInterface, ArrayAccess, \JsonSerializable
             self::TYPE_PIXELATE,
             self::TYPE_RGB_SPLIT,
             self::TYPE_NEGATIVE,
+            self::TYPE_VIGNETTE,
+            self::TYPE_DUSK,
+            self::TYPE_FADED,
+            self::TYPE_MONO,
+            self::TYPE_NOIR,
+            self::TYPE_SEPIA,
+            self::TYPE_SILVER,
         ];
     }
 
@@ -446,7 +460,7 @@ class Filter implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets value
      *
-     * @return \Shotstack\Client\Model\PixelateFilterValue|null
+     * @return \Shotstack\Client\Model\VignetteFilterValue|null
      */
     public function getValue()
     {
@@ -456,7 +470,7 @@ class Filter implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets value
      *
-     * @param \Shotstack\Client\Model\PixelateFilterValue|null $value value
+     * @param \Shotstack\Client\Model\VignetteFilterValue|null $value value
      *
      * @return self
      */
